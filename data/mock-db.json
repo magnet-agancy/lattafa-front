@@ -1,0 +1,900 @@
+{
+  "storeConfig": {
+    "freeShippingThresholdToman": 3000000,
+    "giftWrapPriceToman": 90000,
+    "announcements": [
+      "ارسال رایگان برای خریدهای بالای ۳ میلیون تومان",
+      "ضمانت اصالت کالا با کد یکتا و QR",
+      "نمایندگی رسمی برند لطافه در ایران"
+    ]
+  },
+  "fragranceFamilies": [
+    { "slug": "sweet", "nameFa": "شیرین", "nameEn": "Sweet", "image": "/images/families/sweet.webp" },
+    { "slug": "gourmand", "nameFa": "گورمند", "nameEn": "Gourmand", "image": "/images/families/gourmand.webp" },
+    { "slug": "floral", "nameFa": "گلدار", "nameEn": "Floral", "image": "/images/families/floral.webp" },
+    { "slug": "citrus", "nameFa": "مرکباتی", "nameEn": "Citrus", "image": "/images/families/citrus.webp" },
+    { "slug": "woody", "nameFa": "چوبی", "nameEn": "Woody", "image": "/images/families/woody.webp" },
+    { "slug": "amber", "nameFa": "کهربایی", "nameEn": "Amber", "image": "/images/families/amber.webp" },
+    { "slug": "spicy", "nameFa": "ادویه‌ای", "nameEn": "Spicy", "image": "/images/families/spicy.webp" },
+    { "slug": "fresh", "nameFa": "تازه و خنک", "nameEn": "Fresh", "image": "/images/families/fresh.webp" },
+    { "slug": "green", "nameFa": "سبز و گیاهی", "nameEn": "Green", "image": "/images/families/green.webp" },
+    { "slug": "fruity", "nameFa": "میوه‌ای", "nameEn": "Fruity", "image": "/images/families/fruity.webp" },
+    { "slug": "aromatic", "nameFa": "آروماتیک", "nameEn": "Aromatic", "image": "/images/families/aromatic.webp" },
+    { "slug": "musky", "nameFa": "مشکی", "nameEn": "Musky", "image": "/images/families/musky.webp" },
+    { "slug": "leather", "nameFa": "چرمی", "nameEn": "Leather", "image": "/images/families/leather.webp" },
+    { "slug": "tobacco", "nameFa": "تنباکویی", "nameEn": "Tobacco", "image": "/images/families/tobacco.webp" }
+  ],
+  "collections": [
+    {
+      "slug": "khamrah",
+      "nameFa": "کالکشن خمره",
+      "nameEn": "Khamrah",
+      "tagline": "دارچین، خرما و وانیل؛ برای شب‌های سرد پاییز و زمستان.",
+      "itemCount": 3,
+      "image": "/images/collections/khamrah.webp"
+    },
+    {
+      "slug": "yara",
+      "nameFa": "کالکشن یارا",
+      "nameEn": "Yara",
+      "tagline": "نرم، وانیلی و میوه‌ای؛ محبوب‌ترین سری زنانه لطافه.",
+      "itemCount": 4,
+      "image": "/images/collections/yara.webp"
+    },
+    {
+      "slug": "asad",
+      "nameFa": "کالکشن اسد",
+      "nameEn": "Asad",
+      "tagline": "ادویه‌ای، تیره و قدرتمند با پخش بوی چشمگیر.",
+      "itemCount": 3,
+      "image": "/images/collections/asad.webp"
+    },
+    {
+      "slug": "badee-al-oud",
+      "nameFa": "بدیع العود",
+      "nameEn": "Badee Al Oud",
+      "tagline": "عود مدرن در کنار رز، زعفران و رایحه‌های شرقی لوکس.",
+      "itemCount": 5,
+      "image": "/images/collections/badee-al-oud.webp"
+    },
+    {
+      "slug": "lattafa-pride",
+      "nameFa": "لطافه پراید",
+      "nameEn": "Lattafa Pride",
+      "tagline": "نسخه‌های خاص و کلکسیونی خانه عطر لطافه.",
+      "itemCount": 6,
+      "image": "/images/collections/lattafa-pride.webp"
+    }
+  ],
+  "products": [
+    {
+      "id": "prd_khamrah_100",
+      "slug": "khamrah",
+      "nameEn": "Khamrah",
+      "nameFa": "خمره",
+      "subtitleFa": "دارچین گرم، خرمای شیرین و وانیل چوبی",
+      "collectionSlug": "khamrah",
+      "collectionNameFa": "کالکشن خمره",
+      "gender": "unisex",
+      "productType": "edp",
+      "volumeMl": 100,
+      "priceToman": 3345000,
+      "compareAtPriceToman": 3890000,
+      "discountPercent": 14,
+      "inStock": true,
+      "stockCount": 18,
+      "isBestseller": true,
+      "isNew": false,
+      "badges": ["پرفروش", "۱۴٪ تخفیف"],
+      "rating": { "average": 4.8, "count": 312 },
+      "seasons": ["autumn", "winter"],
+      "timeOfDay": "night",
+      "occasions": ["evening", "special"],
+      "families": ["sweet", "gourmand", "spicy", "amber"],
+      "keyNotes": ["cinnamon", "dates", "vanilla", "amberwood"],
+      "images": {
+        "primary": "/images/products/khamrah-bottle.webp",
+        "hover": "/images/products/khamrah-lifestyle.webp",
+        "gallery": [
+          "/images/products/khamrah-bottle.webp",
+          "/images/products/khamrah-lifestyle.webp",
+          "/images/products/khamrah-box.webp",
+          "/images/products/khamrah-detail.webp"
+        ],
+        "videoUrl": "/videos/khamrah-preview.mp4"
+      },
+      "variants": [
+        {
+          "id": "var_khamrah_100",
+          "labelFa": "۱۰۰ میل",
+          "sublabelFa": "ادو پرفیوم",
+          "volumeMl": 100,
+          "priceToman": 3345000,
+          "compareAtPriceToman": 3890000,
+          "inStock": true,
+          "stockCount": 18
+        },
+        {
+          "id": "var_khamrah_gift",
+          "labelFa": "ست هدیه",
+          "sublabelFa": "عطر ۱۰۰ میل + اسپری بدن ۲۵۰ میل",
+          "volumeMl": 100,
+          "priceToman": 4650000,
+          "compareAtPriceToman": null,
+          "inStock": true,
+          "stockCount": 6
+        }
+      ],
+      "olfactoryTimeline": {
+        "top": {
+          "windowFa": "۰ تا ۱۵ دقیقه",
+          "notes": [
+            { "slug": "cinnamon", "nameFa": "دارچین", "icon": "/images/notes/cinnamon.webp" },
+            { "slug": "nutmeg", "nameFa": "جوز هندی", "icon": "/images/notes/nutmeg.webp" },
+            { "slug": "bergamot", "nameFa": "برگاموت", "icon": "/images/notes/bergamot.webp" }
+          ]
+        },
+        "heart": {
+          "windowFa": "۱۵ دقیقه تا ۳ ساعت",
+          "notes": [
+            { "slug": "dates", "nameFa": "خرما", "icon": "/images/notes/dates.webp" },
+            { "slug": "praline", "nameFa": "پرالین", "icon": "/images/notes/praline.webp" },
+            { "slug": "tuberose", "nameFa": "گل مریم", "icon": "/images/notes/tuberose.webp" }
+          ]
+        },
+        "base": {
+          "windowFa": "۳ ساعت به بعد",
+          "notes": [
+            { "slug": "vanilla", "nameFa": "وانیل", "icon": "/images/notes/vanilla.webp" },
+            { "slug": "tonka", "nameFa": "تونکا", "icon": "/images/notes/tonka.webp" },
+            { "slug": "amberwood", "nameFa": "چوب عنبر", "icon": "/images/notes/amberwood.webp" },
+            { "slug": "myrrh", "nameFa": "مر", "icon": "/images/notes/myrrh.webp" }
+          ]
+        }
+      },
+      "accords": [
+        { "nameFa": "گرم و ادویه‌ای", "strength": 100, "color": "#8E4427" },
+        { "nameFa": "شیرین", "strength": 88, "color": "#B38047" },
+        { "nameFa": "وانیلی", "strength": 78, "color": "#D6BE92" },
+        { "nameFa": "عنبری", "strength": 68, "color": "#9B602B" },
+        { "nameFa": "دارچینی", "strength": 60, "color": "#6E331F" },
+        { "nameFa": "میوه‌ای", "strength": 42, "color": "#914A42" }
+      ],
+      "performance": {
+        "longevity": { "level": 5, "labelFa": "بسیار طولانی · ۱۰+ ساعت" },
+        "sillage": { "level": 4, "labelFa": "قوی" },
+        "intensity": { "level": 4, "labelFa": "متوسط رو به بالا" }
+      },
+      "similarFamous": [
+        {
+          "rank": 1,
+          "name": "Angels' Share",
+          "house": "By Kilian",
+          "sharedNotesFa": "دارچین، پرالین، وانیل، حال‌وهوای گرم",
+          "similarityPercent": 82
+        },
+        {
+          "rank": 2,
+          "name": "Tobacco Vanille",
+          "house": "Tom Ford",
+          "sharedNotesFa": "وانیل، ادویه گرم، میوه خشک",
+          "similarityPercent": 64
+        },
+        {
+          "rank": 3,
+          "name": "Spicebomb Extreme",
+          "house": "Viktor & Rolf",
+          "sharedNotesFa": "دارچین، وانیل، شیرینی گرم",
+          "similarityPercent": 58
+        }
+      ],
+      "story": {
+        "titleFa": "عطری که بوی بازار ادویه دبی را در غروب دارد",
+        "bodyFa": "خمره با دارچین و جوز هندی باز می‌شود، سپس خرما و پرالین قلب آن را شیرین می‌کنند. در پایه، وانیل و تونکا روی چوب عنبر می‌نشینند و رایحه‌ای گرم و ماندگار می‌سازند."
+      },
+      "detailSections": [
+        { "key": "description", "titleFa": "توضیحات کامل", "visible": true, "contentFa": "لطافه خمره یکی از پرفروش‌ترین عطرهای گرم و شیرین خاورمیانه است که با تعادل ادویه و وانیل، انتخابی شاخص برای شب‌های پاییز و زمستان محسوب می‌شود." },
+        { "key": "ingredients", "titleFa": "ترکیبات", "visible": true, "contentFa": "Alcohol Denat, Parfum (Fragrance), Aqua (Water), Cinnamal, Coumarin, Limonene, Linalool." },
+        { "key": "how_to_use", "titleFa": "روش استفاده", "visible": false, "contentFa": "روی نقاط نبض مانند مچ دست و گردن از فاصله ۱۵ سانتی‌متری اسپری کنید." },
+        { "key": "specs", "titleFa": "مشخصات (حجم، غلظت، سال عرضه، بارکد، کد IRC)", "visible": true, "contentFa": "حجم: ۱۰۰ میل | غلظت: ادو پرفیوم | سال عرضه: ۲۰۲۲ | بارکد: 6291108737194 | کد IRC: 4829103847291" },
+        { "key": "shipping", "titleFa": "ارسال و مرجوعی", "visible": true, "contentFa": "ارسال فوری تهران (همان روز) و شهرستان ۲ تا ۴ روز کاری. ۷ روز مهلت مرجوعی در صورت باز نشدن پلمب." },
+        { "key": "authenticity", "titleFa": "راهنمای استعلام اصالت", "visible": true, "contentFa": "کد زیر لایه نقره‌ای هولوگرام کنار بارکد جعبه را در صفحه استعلام اصالت وارد کنید یا QR را اسکن نمایید." }
+      ],
+      "reviews": [
+        {
+          "id": "rev_1",
+          "authorFa": "مریم ک.",
+          "verifiedBuyer": true,
+          "dateJalali": "۱۲ آبان ۱۴۰۵",
+          "rating": 5,
+          "hasPhoto": true,
+          "commentFa": "رایحه گرم و شیرینی دارد ولی دل‌زننده نیست. در هوای سرد عالی است.",
+          "subRatings": { "longevity": 5, "sillage": 4, "value": 5 }
+        },
+        {
+          "id": "rev_2",
+          "authorFa": "رضا م.",
+          "verifiedBuyer": true,
+          "dateJalali": "۲ آبان ۱۴۰۵",
+          "rating": 5,
+          "hasPhoto": false,
+          "commentFa": "از صبح تا شب روی پالتو ماند. کد QR را هم استعلام کردم و اصل بود.",
+          "subRatings": { "longevity": 5, "sillage": 4, "value": 5 }
+        }
+      ]
+    },
+    {
+      "id": "prd_khamrah_qahwa_100",
+      "slug": "khamrah-qahwa",
+      "nameEn": "Khamrah Qahwa",
+      "nameFa": "خمره قهوه",
+      "subtitleFa": "قهوه عربی تازه‌دم روی پایه گرم و وانیلی خمره",
+      "collectionSlug": "khamrah",
+      "collectionNameFa": "کالکشن خمره",
+      "gender": "unisex",
+      "productType": "edp",
+      "volumeMl": 100,
+      "priceToman": 4120000,
+      "compareAtPriceToman": null,
+      "discountPercent": 0,
+      "inStock": true,
+      "stockCount": 3,
+      "isBestseller": true,
+      "isNew": true,
+      "badges": ["جدید"],
+      "rating": { "average": 4.7, "count": 146 },
+      "seasons": ["autumn", "winter"],
+      "timeOfDay": "night",
+      "occasions": ["evening", "special"],
+      "families": ["gourmand", "spicy", "sweet", "amber"],
+      "keyNotes": ["coffee", "cinnamon", "vanilla", "dates"],
+      "images": {
+        "primary": "/images/products/khamrah-qahwa-bottle.webp",
+        "hover": "/images/products/khamrah-qahwa-lifestyle.webp",
+        "gallery": ["/images/products/khamrah-qahwa-bottle.webp", "/images/products/khamrah-qahwa-lifestyle.webp"],
+        "videoUrl": null
+      },
+      "variants": [
+        { "id": "var_kq_100", "labelFa": "۱۰۰ میل", "sublabelFa": "ادو پرفیوم", "volumeMl": 100, "priceToman": 4120000, "compareAtPriceToman": null, "inStock": true, "stockCount": 3 }
+      ],
+      "olfactoryTimeline": {
+        "top": { "windowFa": "۰ تا ۱۵ دقیقه", "notes": [{ "slug": "cardamom", "nameFa": "هل", "icon": "/images/notes/cardamom.webp" }, { "slug": "cinnamon", "nameFa": "دارچین", "icon": "/images/notes/cinnamon.webp" }, { "slug": "ginger", "nameFa": "زنجبیل", "icon": "/images/notes/ginger.webp" }] },
+        "heart": { "windowFa": "۱۵ دقیقه تا ۳ ساعت", "notes": [{ "slug": "praline", "nameFa": "پرالین", "icon": "/images/notes/praline.webp" }, { "slug": "candied-fruits", "nameFa": "میوه خشک", "icon": "/images/notes/dates.webp" }, { "slug": "white-flowers", "nameFa": "گل‌های سفید", "icon": "/images/notes/tuberose.webp" }] },
+        "base": { "windowFa": "۳ ساعت به بعد", "notes": [{ "slug": "coffee", "nameFa": "قهوه عربی", "icon": "/images/notes/coffee.webp" }, { "slug": "vanilla", "nameFa": "وانیل", "icon": "/images/notes/vanilla.webp" }, { "slug": "tonka", "nameFa": "تونکا", "icon": "/images/notes/tonka.webp" }, { "slug": "musk", "nameFa": "مشک", "icon": "/images/notes/musk.webp" }] }
+      },
+      "accords": [
+        { "nameFa": "قهوه‌ای و گورمند", "strength": 96, "color": "#5C3A21" },
+        { "nameFa": "گرم و ادویه‌ای", "strength": 90, "color": "#8E4427" },
+        { "nameFa": "شیرین", "strength": 76, "color": "#B38047" }
+      ],
+      "performance": {
+        "longevity": { "level": 5, "labelFa": "بسیار طولانی · ۱۰+ ساعت" },
+        "sillage": { "level": 4, "labelFa": "قوی" },
+        "intensity": { "level": 4, "labelFa": "قوی" }
+      },
+      "similarFamous": [
+        { "rank": 1, "name": "Angels' Share", "house": "By Kilian", "sharedNotesFa": "دارچین، پرالین، وانیل با تلخی قهوه", "similarityPercent": 78 }
+      ],
+      "story": { "titleFa": "نسخه عمیق‌تر و تلخ‌تر خمره", "bodyFa": "اضافه شدن قهوه عربی برشته و هل، شیرینی خمره را متعادل‌تر و شبانه‌تر می‌کند." },
+      "detailSections": [],
+      "reviews": []
+    },
+    {
+      "id": "prd_yara_100",
+      "slug": "yara",
+      "nameEn": "Yara",
+      "nameFa": "یارا",
+      "subtitleFa": "ارکیده نرم، میوه‌های استوایی و وانیل خامه‌ای",
+      "collectionSlug": "yara",
+      "collectionNameFa": "کالکشن یارا",
+      "gender": "women",
+      "productType": "edp",
+      "volumeMl": 100,
+      "priceToman": 2950000,
+      "compareAtPriceToman": null,
+      "discountPercent": 0,
+      "inStock": true,
+      "stockCount": 24,
+      "isBestseller": true,
+      "isNew": false,
+      "badges": ["پرفروش"],
+      "rating": { "average": 4.6, "count": 218 },
+      "seasons": ["spring", "summer"],
+      "timeOfDay": "day",
+      "occasions": ["daily", "office"],
+      "families": ["sweet", "floral", "fruity", "gourmand", "musky"],
+      "keyNotes": ["vanilla", "musk"],
+      "images": {
+        "primary": "/images/products/yara-bottle.webp",
+        "hover": "/images/products/yara-lifestyle.webp",
+        "gallery": ["/images/products/yara-bottle.webp", "/images/products/yara-lifestyle.webp"],
+        "videoUrl": null
+      },
+      "variants": [
+        { "id": "var_yara_100", "labelFa": "۱۰۰ میل", "sublabelFa": "ادو پرفیوم", "volumeMl": 100, "priceToman": 2950000, "compareAtPriceToman": null, "inStock": true, "stockCount": 24 },
+        { "id": "var_yara_gift", "labelFa": "ست هدیه", "sublabelFa": "عطر ۱۰۰ میل + لوسیون بدن", "volumeMl": 100, "priceToman": 3590000, "compareAtPriceToman": null, "inStock": true, "stockCount": 7 }
+      ],
+      "olfactoryTimeline": {
+        "top": { "windowFa": "۰ تا ۱۵ دقیقه", "notes": [{ "slug": "orchid", "nameFa": "ارکیده", "icon": "/images/notes/rose.webp" }, { "slug": "tangerine", "nameFa": "نارنگی", "icon": "/images/notes/bergamot.webp" }] },
+        "heart": { "windowFa": "۱۵ دقیقه تا ۳ ساعت", "notes": [{ "slug": "tropical-fruits", "nameFa": "میوه استوایی", "icon": "/images/notes/dates.webp" }] },
+        "base": { "windowFa": "۳ ساعت به بعد", "notes": [{ "slug": "vanilla", "nameFa": "وانیل", "icon": "/images/notes/vanilla.webp" }, { "slug": "musk", "nameFa": "مشک", "icon": "/images/notes/musk.webp" }] }
+      },
+      "accords": [
+        { "nameFa": "شیرین", "strength": 95, "color": "#D48C9C" },
+        { "nameFa": "وانیلی", "strength": 88, "color": "#D6BE92" },
+        { "nameFa": "پودری و گلدار", "strength": 75, "color": "#C49EA6" }
+      ],
+      "performance": {
+        "longevity": { "level": 4, "labelFa": "طولانی · ۷ تا ۹ ساعت" },
+        "sillage": { "level": 3, "labelFa": "متوسط" },
+        "intensity": { "level": 3, "labelFa": "متوسط" }
+      },
+      "similarFamous": [],
+      "story": { "titleFa": "نرم، لطیف و روزمره", "bodyFa": "یارا رایحه‌ای کرمی و دلنشین دارد که برای استفاده روزانه در بهار و تابستان فوق‌العاده است." },
+      "detailSections": [],
+      "reviews": []
+    },
+    {
+      "id": "prd_asad_100",
+      "slug": "asad",
+      "nameEn": "Asad",
+      "nameFa": "اسد",
+      "subtitleFa": "فلفل سیاه، تنباکو، عنبر و وانیل مردانه",
+      "collectionSlug": "asad",
+      "collectionNameFa": "کالکشن اسد",
+      "gender": "men",
+      "productType": "edp",
+      "volumeMl": 100,
+      "priceToman": 2709000,
+      "compareAtPriceToman": 3150000,
+      "discountPercent": 14,
+      "inStock": true,
+      "stockCount": 14,
+      "isBestseller": true,
+      "isNew": false,
+      "badges": ["۱۴٪ تخفیف"],
+      "rating": { "average": 4.5, "count": 195 },
+      "seasons": ["autumn", "winter"],
+      "timeOfDay": "night",
+      "occasions": ["evening", "office", "special"],
+      "families": ["spicy", "woody", "amber", "tobacco"],
+      "keyNotes": ["tobacco", "vanilla", "coffee", "amberwood"],
+      "images": {
+        "primary": "/images/products/asad-bottle.webp",
+        "hover": "/images/products/asad-lifestyle.webp",
+        "gallery": ["/images/products/asad-bottle.webp", "/images/products/asad-lifestyle.webp"],
+        "videoUrl": null
+      },
+      "variants": [
+        { "id": "var_asad_100", "labelFa": "۱۰۰ میل", "sublabelFa": "ادو پرفیوم", "volumeMl": 100, "priceToman": 2709000, "compareAtPriceToman": 3150000, "inStock": true, "stockCount": 14 },
+        { "id": "var_asad_gift", "labelFa": "ست هدیه", "sublabelFa": "عطر ۱۰۰ میل + دئودورانت", "volumeMl": 100, "priceToman": 3790000, "compareAtPriceToman": null, "inStock": true, "stockCount": 4 }
+      ],
+      "olfactoryTimeline": {
+        "top": { "windowFa": "۰ تا ۱۵ دقیقه", "notes": [{ "slug": "black-pepper", "nameFa": "فلفل سیاه", "icon": "/images/notes/cinnamon.webp" }, { "slug": "tobacco", "nameFa": "تنباکو", "icon": "/images/notes/tobacco.webp" }] },
+        "heart": { "windowFa": "۱۵ دقیقه تا ۳ ساعت", "notes": [{ "slug": "coffee", "nameFa": "قهوه", "icon": "/images/notes/coffee.webp" }, { "slug": "patchouli", "nameFa": "پچولی", "icon": "/images/notes/oud.webp" }] },
+        "base": { "windowFa": "۳ ساعت به بعد", "notes": [{ "slug": "amber", "nameFa": "عنبر", "icon": "/images/notes/amberwood.webp" }, { "slug": "vanilla", "nameFa": "وانیل", "icon": "/images/notes/vanilla.webp" }] }
+      },
+      "accords": [
+        { "nameFa": "ادویه‌ای گرم", "strength": 95, "color": "#7B341E" },
+        { "nameFa": "عنبری", "strength": 82, "color": "#9B602B" },
+        { "nameFa": "چوبی", "strength": 74, "color": "#5B4636" }
+      ],
+      "performance": {
+        "longevity": { "level": 4, "labelFa": "طولانی · ۸ تا ۱۰ ساعت" },
+        "sillage": { "level": 4, "labelFa": "قوی" },
+        "intensity": { "level": 4, "labelFa": "قوی" }
+      },
+      "similarFamous": [
+        { "rank": 1, "name": "Sauvage Elixir", "house": "Dior", "sharedNotesFa": "ادویه تیره، اسطوخودوس، عنبر و چوب", "similarityPercent": 80 }
+      ],
+      "story": { "titleFa": "امضای قاطع مردانه", "bodyFa": "ترکیب ادویه‌های تند و تنباکو در کنار پایه عنبری-وانیلی، اسد را به گزینه‌ای مطمئن برای شب‌های سرد تبدیل کرده است." },
+      "detailSections": [],
+      "reviews": []
+    },
+    {
+      "id": "prd_amethyst_100",
+      "slug": "badee-al-oud-amethyst",
+      "nameEn": "Badee Al Oud Amethyst",
+      "nameFa": "بدیع العود آمیتیست",
+      "subtitleFa": "رز ترکی، عود دودی و عنبر مخملی",
+      "collectionSlug": "badee-al-oud",
+      "collectionNameFa": "بدیع العود",
+      "gender": "unisex",
+      "productType": "edp",
+      "volumeMl": 100,
+      "priceToman": 3480000,
+      "compareAtPriceToman": null,
+      "discountPercent": 0,
+      "inStock": true,
+      "stockCount": 11,
+      "isBestseller": true,
+      "isNew": false,
+      "badges": [],
+      "rating": { "average": 4.6, "count": 134 },
+      "seasons": ["autumn", "winter"],
+      "timeOfDay": "night",
+      "occasions": ["evening", "special"],
+      "families": ["floral", "woody", "amber", "spicy"],
+      "keyNotes": ["rose", "oud", "vanilla", "amberwood"],
+      "images": {
+        "primary": "/images/products/amethyst-bottle.webp",
+        "hover": "/images/products/amethyst-lifestyle.webp",
+        "gallery": ["/images/products/amethyst-bottle.webp"],
+        "videoUrl": null
+      },
+      "variants": [
+        { "id": "var_amethyst_100", "labelFa": "۱۰۰ میل", "sublabelFa": "ادو پرفیوم", "volumeMl": 100, "priceToman": 3480000, "compareAtPriceToman": null, "inStock": true, "stockCount": 11 }
+      ],
+      "olfactoryTimeline": {
+        "top": { "windowFa": "۰ تا ۱۵ دقیقه", "notes": [{ "slug": "bergamot", "nameFa": "برگاموت", "icon": "/images/notes/bergamot.webp" }] },
+        "heart": { "windowFa": "۱۵ دقیقه تا ۳ ساعت", "notes": [{ "slug": "rose", "nameFa": "رز ترکی", "icon": "/images/notes/rose.webp" }] },
+        "base": { "windowFa": "۳ ساعت به بعد", "notes": [{ "slug": "oud", "nameFa": "عود", "icon": "/images/notes/oud.webp" }, { "slug": "vanilla", "nameFa": "وانیل", "icon": "/images/notes/vanilla.webp" }] }
+      },
+      "accords": [
+        { "nameFa": "گلی و رز", "strength": 95, "color": "#7B3654" },
+        { "nameFa": "عودی", "strength": 84, "color": "#4A3123" }
+      ],
+      "performance": {
+        "longevity": { "level": 5, "labelFa": "بسیار طولانی · ۱۰+ ساعت" },
+        "sillage": { "level": 4, "labelFa": "قوی" },
+        "intensity": { "level": 5, "labelFa": "قوی" }
+      },
+      "similarFamous": [
+        { "rank": 1, "name": "Atomic Rose", "house": "Initio", "sharedNotesFa": "رز پرقدرت، برگاموت، عنبر و وانیل", "similarityPercent": 79 }
+      ],
+      "story": { "titleFa": "رز تیره بر بستر عود", "bodyFa": "رایحه‌ای غنی و نمایشی برای علاقه‌مندان به ترکیب کلاسیک رز و عود." },
+      "detailSections": [],
+      "reviews": []
+    },
+    {
+      "id": "prd_honor_glory_100",
+      "slug": "honor-and-glory",
+      "nameEn": "Honor & Glory",
+      "nameFa": "بدیع العود آنر اند گلوری",
+      "subtitleFa": "آناناس کاراملی، کرم بروله و ادویه گرم",
+      "collectionSlug": "badee-al-oud",
+      "collectionNameFa": "بدیع العود",
+      "gender": "unisex",
+      "productType": "edp",
+      "volumeMl": 100,
+      "priceToman": 3590000,
+      "compareAtPriceToman": null,
+      "discountPercent": 0,
+      "inStock": true,
+      "stockCount": 9,
+      "isBestseller": false,
+      "isNew": true,
+      "badges": ["جدید"],
+      "rating": { "average": 4.6, "count": 88 },
+      "seasons": ["spring", "autumn", "winter"],
+      "timeOfDay": "both",
+      "occasions": ["daily", "evening"],
+      "families": ["sweet", "gourmand", "fruity", "spicy"],
+      "keyNotes": ["cinnamon", "vanilla"],
+      "images": {
+        "primary": "/images/products/honor-glory-bottle.webp",
+        "hover": "/images/products/honor-glory-lifestyle.webp",
+        "gallery": ["/images/products/honor-glory-bottle.webp"],
+        "videoUrl": null
+      },
+      "variants": [
+        { "id": "var_hg_100", "labelFa": "۱۰۰ میل", "sublabelFa": "ادو پرفیوم", "volumeMl": 100, "priceToman": 3590000, "compareAtPriceToman": null, "inStock": true, "stockCount": 9 }
+      ],
+      "olfactoryTimeline": {
+        "top": { "windowFa": "۰ تا ۱۵ دقیقه", "notes": [{ "slug": "pineapple", "nameFa": "آناناس", "icon": "/images/notes/bergamot.webp" }] },
+        "heart": { "windowFa": "۱۵ دقیقه تا ۳ ساعت", "notes": [{ "slug": "cinnamon", "nameFa": "دارچین", "icon": "/images/notes/cinnamon.webp" }] },
+        "base": { "windowFa": "۳ ساعت به بعد", "notes": [{ "slug": "vanilla", "nameFa": "وانیل", "icon": "/images/notes/vanilla.webp" }] }
+      },
+      "accords": [
+        { "nameFa": "شیرین و میوه‌ای", "strength": 92, "color": "#C99A3B" },
+        { "nameFa": "گورمند", "strength": 85, "color": "#B38047" }
+      ],
+      "performance": {
+        "longevity": { "level": 4, "labelFa": "طولانی · ۸ ساعت" },
+        "sillage": { "level": 4, "labelFa": "قوی" },
+        "intensity": { "level": 4, "labelFa": "متوسط رو به بالا" }
+      },
+      "similarFamous": [],
+      "story": { "titleFa": "آناناس برشته و کرم بروله", "bodyFa": "شروعی شاداب و میوه‌ای که به پایه‌ای گرم و خامه‌ای می‌رسد." },
+      "detailSections": [],
+      "reviews": []
+    },
+    {
+      "id": "prd_oud_mood_100",
+      "slug": "oud-mood",
+      "nameEn": "Oud Mood",
+      "nameFa": "عود مود",
+      "subtitleFa": "زعفران، عود شیرین، کارامل و رز شرقی",
+      "collectionSlug": "lattafa-pride",
+      "collectionNameFa": "لطافه پراید",
+      "gender": "unisex",
+      "productType": "edp",
+      "volumeMl": 100,
+      "priceToman": 3690000,
+      "compareAtPriceToman": null,
+      "discountPercent": 0,
+      "inStock": false,
+      "stockCount": 0,
+      "isBestseller": true,
+      "isNew": false,
+      "badges": [],
+      "rating": { "average": 4.5, "count": 170 },
+      "seasons": ["autumn", "winter"],
+      "timeOfDay": "night",
+      "occasions": ["evening", "special"],
+      "families": ["woody", "amber", "sweet", "spicy"],
+      "keyNotes": ["oud", "saffron", "rose", "amberwood"],
+      "images": {
+        "primary": "/images/products/oud-mood-bottle.webp",
+        "hover": "/images/products/oud-mood-lifestyle.webp",
+        "gallery": ["/images/products/oud-mood-bottle.webp"],
+        "videoUrl": null
+      },
+      "variants": [
+        { "id": "var_om_100", "labelFa": "۱۰۰ میل", "sublabelFa": "ادو پرفیوم", "volumeMl": 100, "priceToman": 3690000, "compareAtPriceToman": null, "inStock": false, "stockCount": 0 }
+      ],
+      "olfactoryTimeline": {
+        "top": { "windowFa": "۰ تا ۱۵ دقیقه", "notes": [{ "slug": "saffron", "nameFa": "زعفران", "icon": "/images/notes/saffron.webp" }, { "slug": "rose", "nameFa": "رز", "icon": "/images/notes/rose.webp" }] },
+        "heart": { "windowFa": "۱۵ دقیقه تا ۳ ساعت", "notes": [{ "slug": "oud", "nameFa": "عود", "icon": "/images/notes/oud.webp" }] },
+        "base": { "windowFa": "۳ ساعت به بعد", "notes": [{ "slug": "amberwood", "nameFa": "عنبر", "icon": "/images/notes/amberwood.webp" }, { "slug": "musk", "nameFa": "مشک", "icon": "/images/notes/musk.webp" }] }
+      },
+      "accords": [
+        { "nameFa": "عودی و شرقی", "strength": 96, "color": "#54341E" },
+        { "nameFa": "کهربایی", "strength": 82, "color": "#9B602B" }
+      ],
+      "performance": {
+        "longevity": { "level": 5, "labelFa": "بسیار طولانی · ۱۰+ ساعت" },
+        "sillage": { "level": 5, "labelFa": "قوی" },
+        "intensity": { "level": 5, "labelFa": "قوی" }
+      },
+      "similarFamous": [],
+      "story": { "titleFa": "عود اصیل عربی", "bodyFa": "رایحه‌ای کلاسیک از چوب عود، زعفران و رزین‌های گرم." },
+      "detailSections": [],
+      "reviews": []
+    },
+    {
+      "id": "prd_fakhar_black_100",
+      "slug": "fakhar-black",
+      "nameEn": "Fakhar Black",
+      "nameFa": "فخر مشکی",
+      "subtitleFa": "سیب سبز، اسطوخودوس، برگاموت و چوب سدر",
+      "collectionSlug": "lattafa-pride",
+      "collectionNameFa": "لطافه پراید",
+      "gender": "men",
+      "productType": "edp",
+      "volumeMl": 100,
+      "priceToman": 3250000,
+      "compareAtPriceToman": null,
+      "discountPercent": 0,
+      "inStock": true,
+      "stockCount": 16,
+      "isBestseller": false,
+      "isNew": true,
+      "badges": ["جدید"],
+      "rating": { "average": 4.4, "count": 92 },
+      "seasons": ["spring", "summer", "autumn"],
+      "timeOfDay": "day",
+      "occasions": ["daily", "office"],
+      "families": ["fresh", "aromatic", "citrus", "green", "woody"],
+      "keyNotes": ["bergamot", "tonka"],
+      "images": {
+        "primary": "/images/products/fakhar-black-bottle.webp",
+        "hover": "/images/products/fakhar-black-lifestyle.webp",
+        "gallery": ["/images/products/fakhar-black-bottle.webp"],
+        "videoUrl": null
+      },
+      "variants": [
+        { "id": "var_fb_100", "labelFa": "۱۰۰ میل", "sublabelFa": "ادو پرفیوم", "volumeMl": 100, "priceToman": 3250000, "compareAtPriceToman": null, "inStock": true, "stockCount": 16 }
+      ],
+      "olfactoryTimeline": {
+        "top": { "windowFa": "۰ تا ۱۵ دقیقه", "notes": [{ "slug": "bergamot", "nameFa": "برگاموت", "icon": "/images/notes/bergamot.webp" }] },
+        "heart": { "windowFa": "۱۵ دقیقه تا ۳ ساعت", "notes": [{ "slug": "lavender", "nameFa": "اسطوخودوس", "icon": "/images/notes/rose.webp" }] },
+        "base": { "windowFa": "۳ ساعت به بعد", "notes": [{ "slug": "tonka", "nameFa": "تونکا", "icon": "/images/notes/tonka.webp" }] }
+      },
+      "accords": [
+        { "nameFa": "آروماتیک و خنک", "strength": 92, "color": "#3C5486" },
+        { "nameFa": "مرکباتی", "strength": 78, "color": "#6E8E59" }
+      ],
+      "performance": {
+        "longevity": { "level": 3, "labelFa": "متوسط · ۶ ساعت" },
+        "sillage": { "level": 3, "labelFa": "متوسط" },
+        "intensity": { "level": 3, "labelFa": "متوسط" }
+      },
+      "similarFamous": [
+        { "rank": 1, "name": "Y Eau de Parfum", "house": "Yves Saint Laurent", "sharedNotesFa": "سیب، برگاموت، اسطوخودوس، دانه تونکا", "similarityPercent": 81 }
+      ],
+      "story": { "titleFa": "تمیز، مدرن و همه‌کاره", "bodyFa": "عطر روزمره و اداری خنک با تعادل دقیق مرکبات و گیاهان معطر." },
+      "detailSections": [],
+      "reviews": []
+    },
+    {
+      "id": "prd_ajwad_60",
+      "slug": "ajwad",
+      "nameEn": "Ajwad",
+      "nameFa": "اجود",
+      "subtitleFa": "میوه‌های شیرین، رز، یاس و مشک گرم",
+      "collectionSlug": "lattafa-pride",
+      "collectionNameFa": "لطافه پراید",
+      "gender": "unisex",
+      "productType": "edp",
+      "volumeMl": 60,
+      "priceToman": 2890000,
+      "compareAtPriceToman": null,
+      "discountPercent": 0,
+      "inStock": true,
+      "stockCount": 13,
+      "isBestseller": false,
+      "isNew": false,
+      "badges": [],
+      "rating": { "average": 4.5, "count": 77 },
+      "seasons": ["spring", "autumn"],
+      "timeOfDay": "both",
+      "occasions": ["daily", "evening"],
+      "families": ["fruity", "floral", "sweet", "musky"],
+      "keyNotes": ["rose", "vanilla", "musk"],
+      "images": {
+        "primary": "/images/products/ajwad-bottle.webp",
+        "hover": "/images/products/ajwad-lifestyle.webp",
+        "gallery": ["/images/products/ajwad-bottle.webp"],
+        "videoUrl": null
+      },
+      "variants": [
+        { "id": "var_ajwad_60", "labelFa": "۶۰ میل", "sublabelFa": "ادو پرفیوم", "volumeMl": 60, "priceToman": 2890000, "compareAtPriceToman": null, "inStock": true, "stockCount": 13 }
+      ],
+      "olfactoryTimeline": {
+        "top": { "windowFa": "۰ تا ۱۵ دقیقه", "notes": [{ "slug": "fruity", "nameFa": "نت‌های میوه‌ای", "icon": "/images/notes/dates.webp" }] },
+        "heart": { "windowFa": "۱۵ دقیقه تا ۳ ساعت", "notes": [{ "slug": "rose", "nameFa": "رز", "icon": "/images/notes/rose.webp" }] },
+        "base": { "windowFa": "۳ ساعت به بعد", "notes": [{ "slug": "vanilla", "nameFa": "وانیل", "icon": "/images/notes/vanilla.webp" }, { "slug": "musk", "nameFa": "مشک", "icon": "/images/notes/musk.webp" }] }
+      },
+      "accords": [
+        { "nameFa": "میوه‌ای و شیرین", "strength": 90, "color": "#A65353" },
+        { "nameFa": "مشکی و گلدار", "strength": 76, "color": "#8E7A8A" }
+      ],
+      "performance": {
+        "longevity": { "level": 4, "labelFa": "طولانی · ۸ ساعت" },
+        "sillage": { "level": 3, "labelFa": "متوسط" },
+        "intensity": { "level": 3, "labelFa": "متوسط" }
+      },
+      "similarFamous": [],
+      "story": { "titleFa": "شیرینی میوه‌ای با لمس رز", "bodyFa": "رایحه‌ای خوش‌بازخورد برای فصل‌های معتدل." },
+      "detailSections": [],
+      "reviews": []
+    },
+    {
+      "id": "prd_qaed_al_fursan_90",
+      "slug": "qaed-al-fursan",
+      "nameEn": "Qaed Al Fursan",
+      "nameFa": "قائد الفرسان",
+      "subtitleFa": "آناناس تازه، زعفران، چوب سدر و چرم لطیف",
+      "collectionSlug": "lattafa-pride",
+      "collectionNameFa": "لطافه پراید",
+      "gender": "unisex",
+      "productType": "edp",
+      "volumeMl": 90,
+      "priceToman": 2690000,
+      "compareAtPriceToman": null,
+      "discountPercent": 0,
+      "inStock": true,
+      "stockCount": 21,
+      "isBestseller": false,
+      "isNew": false,
+      "badges": [],
+      "rating": { "average": 4.4, "count": 109 },
+      "seasons": ["spring", "summer", "autumn"],
+      "timeOfDay": "day",
+      "occasions": ["daily", "office"],
+      "families": ["fruity", "woody", "leather", "fresh"],
+      "keyNotes": ["saffron", "leather", "oud"],
+      "images": {
+        "primary": "/images/products/qaed-bottle.webp",
+        "hover": "/images/products/qaed-lifestyle.webp",
+        "gallery": ["/images/products/qaed-bottle.webp"],
+        "videoUrl": null
+      },
+      "variants": [
+        { "id": "var_qaed_90", "labelFa": "۹۰ میل", "sublabelFa": "ادو پرفیوم", "volumeMl": 90, "priceToman": 2690000, "compareAtPriceToman": null, "inStock": true, "stockCount": 21 }
+      ],
+      "olfactoryTimeline": {
+        "top": { "windowFa": "۰ تا ۱۵ دقیقه", "notes": [{ "slug": "saffron", "nameFa": "زعفران", "icon": "/images/notes/saffron.webp" }] },
+        "heart": { "windowFa": "۱۵ دقیقه تا ۳ ساعت", "notes": [{ "slug": "jasmine", "nameFa": "یاس", "icon": "/images/notes/rose.webp" }] },
+        "base": { "windowFa": "۳ ساعت به بعد", "notes": [{ "slug": "leather", "nameFa": "چرم", "icon": "/images/notes/leather.webp" }, { "slug": "oud", "nameFa": "عود", "icon": "/images/notes/oud.webp" }] }
+      },
+      "accords": [
+        { "nameFa": "میوه‌ای و آناناسی", "strength": 94, "color": "#C99A3B" },
+        { "nameFa": "چوبی و چرمی", "strength": 72, "color": "#5B4636" }
+      ],
+      "performance": {
+        "longevity": { "level": 3, "labelFa": "متوسط · ۶ تا ۷ ساعت" },
+        "sillage": { "level": 3, "labelFa": "متوسط" },
+        "intensity": { "level": 3, "labelFa": "متوسط" }
+      },
+      "similarFamous": [],
+      "story": { "titleFa": "انرژی آناناس روی پایه چوبی", "bodyFa": "رایحه‌ای سرزنده و چهارفصل که به‌خوبی قابل لایه‌سازی با عطرهای عودی است." },
+      "detailSections": [],
+      "reviews": []
+    }
+  ],
+  "search": {
+    "trendingQueries": ["خمره", "عود", "وانیل", "یارا", "اسد"],
+    "aliases": {
+      "khamrah": ["خمره", "خمر", "khamra", "khomreh", "khamreh"],
+      "khamrah-qahwa": ["خمره قهوه", "قهوه", "qahwa", "ghahveh", "coffee"],
+      "yara": ["یارا", "yara", "یا را", "صورتی"],
+      "asad": ["اسد", "asad", "مشکی"],
+      "badee-al-oud-amethyst": ["آمیتیست", "بدیع العود", "amethyst", "oud"],
+      "fakhar-black": ["فخر", "فخر مشکی", "fakhar"]
+    },
+    "similarToIndex": [
+      {
+        "famousName": "Angels' Share",
+        "famousHouse": "By Kilian",
+        "keywords": ["angels share", "angel share", "انجلز شیر", "کیلیان", "kilian"],
+        "matchedProductSlug": "khamrah",
+        "matchedProductNameFa": "خمره",
+        "similarityPercent": 82
+      },
+      {
+        "famousName": "Sauvage Elixir",
+        "famousHouse": "Dior",
+        "keywords": ["sauvage", "elixir", "ساواج", "الکسیر", "دیور"],
+        "matchedProductSlug": "asad",
+        "matchedProductNameFa": "اسد",
+        "similarityPercent": 80
+      },
+      {
+        "famousName": "Y Eau de Parfum",
+        "famousHouse": "Yves Saint Laurent",
+        "keywords": ["ysl y", "ایو سن لورن", "وای", "y edp"],
+        "matchedProductSlug": "fakhar-black",
+        "matchedProductNameFa": "فخر مشکی",
+        "similarityPercent": 81
+      },
+      {
+        "famousName": "Atomic Rose",
+        "famousHouse": "Initio",
+        "keywords": ["atomic rose", "اتمیک رز", "اینیشیو", "initio"],
+        "matchedProductSlug": "badee-al-oud-amethyst",
+        "matchedProductNameFa": "بدیع العود آمیتیست",
+        "similarityPercent": 79
+      }
+    ]
+  },
+  "faq": {
+    "categories": [
+      { "slug": "authenticity", "labelFa": "اصالت کالا" },
+      { "slug": "shipping", "labelFa": "ارسال" },
+      { "slug": "payment", "labelFa": "پرداخت" },
+      { "slug": "returns", "labelFa": "مرجوعی" },
+      { "slug": "account", "labelFa": "حساب کاربری" }
+    ],
+    "items": [
+      {
+        "id": "faq_1",
+        "category": "authenticity",
+        "questionFa": "از کجا مطمئن شوم عطر اصل است؟",
+        "answerFa": "همه محصولات مستقیم از لطافه امارات و با مجوز رسمی وارد می‌شوند. روی هر جعبه برچسب هولوگرام با کد یکتا و QR هست که پیش از باز کردن پلمب در صفحه «تأیید اصالت» قابل استعلام است."
+      },
+      {
+        "id": "faq_2",
+        "category": "shipping",
+        "questionFa": "ارسال چقدر طول می‌کشد؟",
+        "answerFa": "سفارش‌هایی که تا ساعت ۱۴ ثبت شوند، همان روز تحویل پیک، تیپاکس یا پست می‌شوند. تحویل در تهران همان روز (پیک فوری) و در سایر شهرها ۲ تا ۵ روز کاری زمان می‌برد."
+      },
+      {
+        "id": "faq_3",
+        "category": "shipping",
+        "questionFa": "هزینه ارسال چقدر است؟",
+        "answerFa": "ارسال سفارش‌های بالای ۳ میلیون تومان با پست پیشتاز و تیپاکس رایگان است. برای سفارش‌های زیر این مبلغ، هزینه پست پیشتاز ۸۵٬۰۰۰ تومان، تیپاکس ۱۲۰٬۰۰۰ تومان و پیک فوری تهران ۱۵۰٬۰۰۰ تومان است."
+      },
+      {
+        "id": "faq_4",
+        "category": "returns",
+        "questionFa": "آیا امکان مرجوعی وجود دارد؟",
+        "answerFa": "بله، تا ۷ روز پس از تحویل در صورتی که پلمب و سلفون جعبه باز نشده باشد می‌توانید کالا را مرجوع کنید. در صورت وجود ایراد فنی نیز بدون محدودیت تعویض یا بازپرداخت انجام می‌شود."
+      },
+      {
+        "id": "faq_5",
+        "category": "payment",
+        "questionFa": "آیا بسته‌بندی هدیه دارید؟",
+        "answerFa": "بله، هنگام افزودن به سبد یا در صفحه سبد خرید می‌توانید گزینه بسته‌بندی هدیه لطافه (+۹۰٬۰۰۰ تومان) را همراه با متن کارت یادداشت دست‌نویس انتخاب کنید."
+      },
+      {
+        "id": "faq_6",
+        "category": "authenticity",
+        "questionFa": "تفاوت ادو پرفیوم و اسپری بدن چیست؟",
+        "answerFa": "ادو پرفیوم (EDP) غلظت اسانس بالاتر (۱۵ تا ۲۰ درصد) و ماندگاری چندین‌ساعته دارد؛ در حالی که اسپری بدن سبک‌تر است و برای تمدید رایحه یا استفاده هم‌زمان در کنار عطر اصلی کاربرد دارد."
+      },
+      {
+        "id": "faq_7",
+        "category": "account",
+        "questionFa": "آیا برای پیگیری سفارش باید وارد حساب کاربری شوم؟",
+        "answerFa": "خیر، از طریق صفحه «پیگیری سفارش» می‌توانید تنها با وارد کردن شماره سفارش (مانند LT-4720) و شماره موبایل ثبت‌شده وضعیت مرسوله و کد رهگیری تیپاکس یا پست را ببینید."
+      }
+    ]
+  },
+  "policies": {
+    "shipping-returns": {
+      "slug": "shipping-returns",
+      "titleFa": "ارسال و مرجوعی",
+      "updatedAtJalali": "۱ آبان ۱۴۰۵",
+      "shippingTable": [
+        { "methodFa": "پیک فوری تهران", "etaFa": "همان روز", "costToman": 150000, "freeAboveThreshold": false },
+        { "methodFa": "تیپاکس", "etaFa": "۲ تا ۳ روز کاری", "costToman": 120000, "freeAboveThreshold": true },
+        { "methodFa": "پست پیشتاز", "etaFa": "۳ تا ۵ روز کاری", "costToman": 85000, "freeAboveThreshold": true }
+      ],
+      "sections": [
+        {
+          "id": "shipping-methods",
+          "headingFa": "روش‌ها و زمان ارسال",
+          "bodyFa": "سفارش‌های بالای ۳ میلیون تومان با پست پیشتاز و تیپاکس رایگان ارسال می‌شوند. سفارش‌هایی که تا ساعت ۱۴ ثبت شوند، همان روز تحویل پست یا تیپاکس می‌شوند."
+        },
+        {
+          "id": "shipping-cost",
+          "headingFa": "هزینه ارسال",
+          "bodyFa": "هزینه ارسال پیش از پرداخت در مرحله انتخاب روش ارسال به‌صورت شفاف نمایش داده می‌شود و هیچ هزینه اضافی هنگام تحویل دریافت نمی‌گردد."
+        },
+        {
+          "id": "return-conditions",
+          "headingFa": "شرایط مرجوعی",
+          "bodyFa": "تا ۷ روز پس از تحویل در صورتی که پلمب و سلفون جعبه باز نشده باشد کالا را مرجوع کنید. به دلایل بهداشتی، عطر بازشده قابل مرجوع نیست مگر آنکه ایراد فنی (مانند خرابی افشانه یا آسیب در حمل) داشته باشد."
+        },
+        {
+          "id": "return-steps",
+          "headingFa": "مراحل مرجوعی",
+          "bodyFa": "درخواست مرجوعی را از بخش جزئیات سفارش در حساب کاربری یا از طریق تماس با پشتیبانی ثبت کنید تا هماهنگی دریافت بسته انجام شود."
+        },
+        {
+          "id": "refund",
+          "headingFa": "بازپرداخت",
+          "bodyFa": "پس از دریافت و بررسی پلمب کالا توسط واحد کنترل کیفیت، مبلغ سفارش حداکثر ظرف ۴۸ تا ۷۲ ساعت کاری به شماره شبا یا کارت پرداخت‌کننده واریز می‌شود."
+        }
+      ]
+    },
+    "terms": {
+      "slug": "terms",
+      "titleFa": "قوانین و مقررات",
+      "updatedAtJalali": "۱ آبان ۱۴۰۵",
+      "shippingTable": [],
+      "sections": [
+        {
+          "id": "general",
+          "headingFa": "قوانین عمومی",
+          "bodyFa": "استفاده از وب‌سایت و ثبت سفارش در فروشگاه رسمی لطافه ایران به منزله پذیرش کامل قوانین و شرایط مندرج در این صفحه است."
+        },
+        {
+          "id": "pricing",
+          "headingFa": "قیمت‌گذاری و موجودی",
+          "bodyFa": "تمامی قیمت‌ها به تومان و شامل مالیات بر ارزش افزوده هستند. قیمت ثبت‌شده در زمان پرداخت نهایی سفارش برای آن سفارش قطعی و تغییرناپذیر است."
+        },
+        {
+          "id": "authenticity-guarantee",
+          "headingFa": "ضمانت اصالت",
+          "bodyFa": "تمامی اقلام عرضه‌شده دارای کد استعلام یکتا بوده و اصالت آن‌ها پیش از باز کردن سلفون قابل بررسی آنلاین است."
+        }
+      ]
+    },
+    "privacy": {
+      "slug": "privacy",
+      "titleFa": "حریم خصوصی",
+      "updatedAtJalali": "۱ آبان ۱۴۰۵",
+      "shippingTable": [],
+      "sections": [
+        {
+          "id": "data-collection",
+          "headingFa": "اطلاعاتی که ذخیره می‌شود",
+          "bodyFa": "اطلاعات تماس، نشانی تحویل، تاریخچه سفارش‌ها و ترجیحات بویایی ثبت‌شده در عطریاب صرفاً برای پردازش سفارش، پشتیبانی و بهبود پیشنهادهای عطر استفاده می‌شود."
+        },
+        {
+          "id": "sms-consent",
+          "headingFa": "پیامک‌های اطلاع‌رسانی و تبلیغاتی",
+          "bodyFa": "ارسال پیامک‌های تخفیف و معرفی عطرهای جدید تنها با رضایت کاربر انجام می‌شود و در هر زمان از بخش اعلان‌های حساب کاربری قابل غیرفعال‌سازی است."
+        },
+        {
+          "id": "security",
+          "headingFa": "امنیت اطلاعات",
+          "bodyFa": "پرداخت‌ها منحصراً از طریق درگاه امن زرین‌پال انجام می‌شود و هیچ‌گونه اطلاعات کارت بانکی روی سرورهای فروشگاه ذخیره نمی‌گردد."
+        }
+      ]
+    }
+  }
+}
