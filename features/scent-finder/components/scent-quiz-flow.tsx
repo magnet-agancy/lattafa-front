@@ -26,9 +26,8 @@ const QUESTIONS: QuizQuestion[] = [
     id: 'recipient',
     promptFa: 'این عطر برای چه کسی است؟',
     options: [
-      { value: 'men', labelFa: 'برای خودم (مردانه)' },
-      { value: 'women', labelFa: 'برای خودم (زنانه)' },
-      { value: 'gift', labelFa: 'هدیه', hintFa: 'گزینه‌های محبوب و همه‌پسند' },
+      { value: 'men', labelFa: 'مردانه' },
+      { value: 'women', labelFa:'زنانه' },
       { value: 'any', labelFa: 'فرقی ندارد (یونیسکس)' },
     ],
   },
@@ -295,7 +294,7 @@ export function ScentQuizFlow({ products }: ScentQuizFlowProps) {
             onClick={handleRestart}
             className="cursor-pointer text-gold-text underline underline-offset-4 hover:text-ink"
           >
-            از نو
+            شروع مجدد
           </button>
         </div>
 
