@@ -318,7 +318,7 @@ export function ProductBuyBox({
             onClick={() => commitToCart(true)}
             className="h-12 w-full cursor-pointer border border-ink bg-transparent px-6 text-sm font-medium text-ink transition-colors hover:bg-sand disabled:cursor-not-allowed disabled:opacity-40"
           >
-            خرید فوری
+            خرید سریع
           </button>
         </div>
 

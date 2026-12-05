@@ -266,7 +266,7 @@ export function ReviewsSection({
                 htmlFor="review-author"
                 className="text-xs font-medium text-ink"
               >
-                نام شما
+                نام
               </label>
               <Input
                 id="review-author"
