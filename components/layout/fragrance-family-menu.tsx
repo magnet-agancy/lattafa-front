@@ -79,7 +79,7 @@ export function FragranceFamilyMenu({ families }: FragranceFamilyMenuProps) {
         >
           <div className="mb-4 flex items-center justify-between border-b border-line pb-3">
             <p className="text-xs font-medium tracking-[0.08em] text-muted-foreground">
-              خرید بر اساس خانواده بویایی (۱۴ گروه)
+              خرید بر اساس گروه بویایی
             </p>
             <Link
               href="/shop"
@@ -119,7 +119,7 @@ export function FragranceFamilyMenu({ families }: FragranceFamilyMenuProps) {
               onClick={() => setIsOpen(false)}
               className="font-medium text-ink underline underline-offset-4 hover:text-gold-text"
             >
-              شروع عطریاب (۱ دقیقه‌ای)
+              عطریاب
             </Link>
           </div>
         </div>
