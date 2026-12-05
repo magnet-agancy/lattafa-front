@@ -30,7 +30,7 @@ export function HeaderCartTrigger({
         aria-label={`باز کردن سبد خرید (${formatNumberFa(totalCount)} کالا)`}
         className="inline-flex cursor-pointer items-center gap-1 px-2 py-1.5 text-xs font-medium text-ink transition-colors hover:text-gold-text"
       >
-        <span>سبد</span>
+        <ShoppingBag aria-hidden={true} className="size-4" />
         <span className="font-semibold text-gold-text">
           {formatNumberFa(totalCount)}
         </span>
@@ -44,8 +44,8 @@ export function HeaderCartTrigger({
       onClick={openMiniCart}
       className="inline-flex cursor-pointer items-center gap-1.5 font-medium text-ink transition-colors hover:text-gold-text"
     >
-      <ShoppingBag aria-hidden={true} className="size-4" />
-      <span>سبد ({formatNumberFa(totalCount)})</span>
+      <ShoppingBag aria-hidden={true} className="size-5" />
+      <span>({formatNumberFa(totalCount)})</span>
     </button>
   );
 }

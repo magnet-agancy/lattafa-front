@@ -78,19 +78,10 @@ export async function SiteHeader() {
             <HeaderSearchTrigger variant="desktop" />
 
             <Link
-              href="/account/wishlist"
-              className="inline-flex items-center gap-1.5 transition-colors hover:text-gold-text"
-            >
-              <Heart aria-hidden={true} className="size-4" />
-              <span>علاقه‌مندی</span>
-            </Link>
-
-            <Link
               href="/account"
               className="inline-flex items-center gap-1.5 transition-colors hover:text-gold-text"
             >
-              <User aria-hidden={true} className="size-4" />
-              <span>حساب</span>
+              <User aria-hidden={true} className="size-5" />
             </Link>
 
             <HeaderCartTrigger variant="desktop" />
