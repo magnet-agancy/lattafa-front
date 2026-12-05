@@ -110,11 +110,11 @@ export default async function HomePage() {
       />
 
       <HeroCarousel slides={HERO_SLIDES} />
+      <ProductTabsSection bestsellers={bestsellers} newArrivals={newArrivals} />
+      <CollectionSlider collections={collections} />
+      <FragranceFamilyGrid families={families} />
       <GenderGrid />
       <SeasonGrid />
-      <FragranceFamilyGrid families={families} />
-      <CollectionSlider collections={collections} />
-      <ProductTabsSection bestsellers={bestsellers} newArrivals={newArrivals} />
       <ScentFinderAndAuthBanner />
       <TrustBadgesStrip />
       <TestimonialsSection />
