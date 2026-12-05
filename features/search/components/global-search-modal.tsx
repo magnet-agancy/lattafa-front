@@ -359,15 +359,8 @@ export function GlobalSearchModal({ trendingQueries }: GlobalSearchModalProps) {
           </div>
         )}
 
-        <div className="flex flex-wrap items-center justify-between gap-2 border-t border-line bg-sand/50 px-5 py-3 text-xs">
-          <span
-            dir="ltr"
-            className="font-mono text-[11px] text-muted-foreground"
-          >
-            ↑↓ navigate · Enter open · Esc close
-          </span>
-
-          {data && data.totalProducts > 0 ? (
+        {data && data.totalProducts > 0 ? (
+          <div className="flex flex-wrap items-center justify-between gap-2 border-t border-line bg-sand/50 px-5 py-3 text-xs">
             <Link
               href={`/shop?q=${encodeURIComponent(debouncedQuery)}`}
               onClick={() => setSearchOpen(false)}
@@ -375,8 +368,8 @@ export function GlobalSearchModal({ trendingQueries }: GlobalSearchModalProps) {
             >
               مشاهده همه {formatNumberFa(data.totalProducts)} نتیجه
             </Link>
-          ) : null}
-        </div>
+          </div>
+        ) : null}
       </DialogContent>
     </Dialog>
   );
