@@ -28,18 +28,12 @@ export function TestimonialsSection() {
       aria-labelledby="testimonials-heading"
       className="mx-auto max-w-[1440px] px-4 py-14 sm:px-6 lg:px-16 lg:py-24"
     >
-      <div className="mb-8 flex flex-wrap items-baseline justify-between gap-4">
-        <h2
-          id="testimonials-heading"
-          className="text-2xl font-semibold text-ink lg:text-[32px]"
-        >
-          از زبان مشتریان
-        </h2>
-
-        <p className="text-xs font-medium text-muted-foreground sm:text-sm">
-          ۴٫۸ از ۱٬۲۴۰ نظر تأییدشده
-        </p>
-      </div>
+      <h2
+        id="testimonials-heading"
+        className="mb-8 text-2xl font-semibold text-ink lg:text-[32px]"
+      >
+        از زبان مشتریان
+      </h2>
 
       <div className="grid gap-6 md:grid-cols-3">
         {TESTIMONIALS.map((item) => (
