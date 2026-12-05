@@ -136,9 +136,6 @@ function FilterFields({ facets }: FilterFieldsProps) {
                   />
                   <span>{GENDER_LABELS[gender]}</span>
                 </span>
-                <span className="text-muted-foreground">
-                  {formatNumberFa(facets.genderCounts[gender])}
-                </span>
               </label>
             );
           })}
@@ -244,9 +241,7 @@ function FilterFields({ facets }: FilterFieldsProps) {
 
       {/* 14 Fragrance Families */}
       <fieldset className="min-w-0 space-y-3 border-b border-line pb-6">
-        <legend className="text-xs font-semibold text-ink">
-          خانواده بویایی (۱۴ گروه)
-        </legend>
+        <legend className="text-xs font-semibold text-ink">گروه بویایی</legend>
         <div className="flex flex-wrap gap-1.5">
           {facets.families.map((family) => {
             const isSelected = filters.family.includes(family.slug);
@@ -269,10 +264,7 @@ function FilterFields({ facets }: FilterFieldsProps) {
                     : 'border-line bg-cream text-ink-2 hover:border-ink',
                 )}
               >
-                {family.nameFa}{' '}
-                <span className="opacity-65">
-                  ({formatNumberFa(family.count)})
-                </span>
+                {family.nameFa}
               </button>
             );
           })}
