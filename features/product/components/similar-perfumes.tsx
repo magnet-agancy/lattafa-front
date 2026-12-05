@@ -69,10 +69,6 @@ export function SimilarPerfumes({
                         {item.house}
                       </p>
                     </div>
-
-                    <span className="font-display text-2xl font-semibold text-gold-text">
-                      {toPersianDigits(item.similarityPercent)}٪
-                    </span>
                   </div>
 
                   <p className="border-t border-line/70 pt-3.5 text-xs leading-6 text-ink-2">
