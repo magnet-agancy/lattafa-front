@@ -91,13 +91,12 @@ export function ProductDetailsAccordion({
         <div className="lg:col-span-7">
           <Accordion
             defaultValue={firstKey ? [firstKey] : []}
-            className="divide-y divide-line border-y border-line"
+            className="w-full"
           >
             {visibleSections.map((section) => (
               <AccordionItem
                 key={section.key}
                 value={section.key}
-                className="border-none"
               >
                 <AccordionTrigger className="py-5 text-sm font-semibold text-ink hover:text-gold-text hover:no-underline">
                   {section.titleFa}

@@ -227,7 +227,7 @@ export function CatalogToolbar({ facets, totalCount }: CatalogToolbarProps) {
               key={chip.id}
               type="button"
               onClick={chip.onRemove}
-              className="inline-flex items-center gap-1.5 rounded-full bg-ink px-3 py-1 text-xs text-cream transition-opacity hover:opacity-85"
+              className="inline-flex items-center gap-1.5 rounded-full bg-ink px-3 py-1 text-xs text-gold transition-opacity hover:opacity-85"
             >
               <span>{chip.label}</span>
               <X aria-hidden={true} className="size-3" />

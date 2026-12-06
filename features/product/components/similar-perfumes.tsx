@@ -45,34 +45,39 @@ export function SimilarPerfumes({
               </span>
             </div>
 
-            <ol className="grid gap-5 md:grid-cols-3">
+            <ol
+              className={
+                rankedFamous.length === 1
+                  ? 'grid max-w-lg gap-5'
+                  : rankedFamous.length === 2
+                    ? 'grid gap-5 md:grid-cols-2'
+                    : 'grid gap-5 md:grid-cols-3'
+              }
+            >
               {rankedFamous.map((item) => (
                 <li
                   key={`${item.rank}-${item.name}`}
                   className="flex flex-col justify-between space-y-5 border border-line bg-cream p-6"
                 >
-                  <div className="flex items-start justify-between gap-4">
-                    <div className="space-y-1">
+                  <div className="space-y-1">
+                    {rankedFamous.length > 1 ? (
                       <span className="inline-block border border-line bg-sand px-2 py-0.5 text-[11px] font-semibold text-ink">
                         رتبه {formatNumberFa(item.rank)}
                       </span>
-                      <h3
-                        dir="ltr"
-                        className="pt-1 text-start font-display text-2xl font-medium text-ink"
-                      >
-                        {item.name}
-                      </h3>
-                      <p
-                        dir="ltr"
-                        className="text-start text-xs text-muted-foreground"
-                      >
-                        {item.house}
-                      </p>
-                    </div>
+                    ) : null}
 
-                    <span className="font-display text-2xl font-semibold text-gold-text">
-                      {toPersianDigits(item.similarityPercent)}٪
-                    </span>
+                    <h3
+                      dir="ltr"
+                      className="pt-1 text-start font-display text-2xl font-medium text-ink"
+                    >
+                      {item.name}
+                    </h3>
+                    <p
+                      dir="ltr"
+                      className="text-start text-xs text-muted-foreground"
+                    >
+                      {item.house}
+                    </p>
                   </div>
 
                   <p className="border-t border-line/70 pt-3.5 text-xs leading-6 text-ink-2">

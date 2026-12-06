@@ -25,7 +25,6 @@ interface HeroCarouselProps {
 
 export function HeroCarousel({ slides }: HeroCarouselProps) {
   const [activeIndex, setActiveIndex] = useState(0);
-  const [isPaused, setIsPaused] = useState(false);
 
   const remainingMsRef = useRef(SLIDE_DURATION_MS);
   const trackedIndexRef = useRef(0);
@@ -40,10 +39,6 @@ export function HeroCarousel({ slides }: HeroCarouselProps) {
       trackedIndexRef.current = activeIndex;
     }
 
-    if (isPaused) {
-      return;
-    }
-
     const startedAt = performance.now();
     const timer = window.setTimeout(() => {
       remainingMsRef.current = SLIDE_DURATION_MS;
@@ -55,7 +50,7 @@ export function HeroCarousel({ slides }: HeroCarouselProps) {
       const elapsed = performance.now() - startedAt;
       remainingMsRef.current = Math.max(0, remainingMsRef.current - elapsed);
     };
-  }, [activeIndex, isPaused, slides.length]);
+  }, [activeIndex, slides.length]);
 
   const activeSlide = slides[activeIndex];
 
@@ -66,10 +61,6 @@ export function HeroCarousel({ slides }: HeroCarouselProps) {
   return (
     <section
       aria-label="معرفی کالکشن‌های شاخص"
-      onMouseEnter={() => setIsPaused(true)}
-      onMouseLeave={() => setIsPaused(false)}
-      onFocusCapture={() => setIsPaused(true)}
-      onBlurCapture={() => setIsPaused(false)}
       className="border-b border-line bg-cream"
     >
       <div className="mx-auto grid max-w-[1440px] lg:max-h-[720px] lg:min-h-[600px] lg:grid-cols-12">
@@ -158,9 +149,6 @@ export function HeroCarousel({ slides }: HeroCarouselProps) {
                     {isCurrent ? (
                       <span
                         key={`${slide.id}-${activeIndex}`}
-                        style={{
-                          animationPlayState: isPaused ? 'paused' : 'running',
-                        }}
                         className="animate-hero-progress absolute inset-0 bg-ink"
                       />
                     ) : null}

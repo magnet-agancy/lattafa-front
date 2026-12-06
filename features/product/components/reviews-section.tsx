@@ -24,15 +24,6 @@ interface ReviewsSectionProps {
   initialReviews: ProductReview[];
 }
 
-type ReviewFilter = 'all' | 'photo' | 'five' | 'newest';
-
-const FILTER_OPTIONS: Array<{ id: ReviewFilter; labelFa: string }> = [
-  { id: 'all', labelFa: 'همه' },
-  { id: 'photo', labelFa: 'با عکس' },
-  { id: 'five', labelFa: '۵ ستاره' },
-  { id: 'newest', labelFa: 'جدیدترین' },
-];
-
 const STAR_DISTRIBUTION = [
   { stars: 5, percent: 84 },
   { stars: 4, percent: 11 },
@@ -48,22 +39,14 @@ export function ReviewsSection({
   initialReviews,
 }: ReviewsSectionProps) {
   const [reviews, setReviews] = useState<ProductReview[]>(initialReviews);
-  const [activeFilter, setActiveFilter] = useState<ReviewFilter>('all');
   const [modalOpen, setModalOpen] = useState(false);
 
-  // Review form state
   const [authorName, setAuthorName] = useState('');
   const [rating, setRating] = useState(5);
   const [longevity, setLongevity] = useState(5);
   const [sillage, setSillage] = useState(4);
   const [valueScore, setValueScore] = useState(5);
   const [comment, setComment] = useState('');
-
-  const filteredReviews = reviews.filter((review) => {
-    if (activeFilter === 'photo') return review.hasPhoto;
-    if (activeFilter === 'five') return review.rating === 5;
-    return true;
-  });
 
   function handleSubmitReview(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -74,7 +57,7 @@ export function ReviewsSection({
     }
 
     const created: ProductReview = {
-      id: `rev_${Date.now()}`,
+      id: `rev_${reviews.length + 1}`,
       authorFa: authorName.trim(),
       verifiedBuyer: true,
       dateJalali: 'امروز',
@@ -152,53 +135,23 @@ export function ReviewsSection({
 
           {/* Reviews Feed Column */}
           <div className="space-y-6 lg:col-span-8">
-            <div className="flex flex-wrap items-center gap-2">
-              {FILTER_OPTIONS.map((option) => {
-                const isSelected = activeFilter === option.id;
-
-                return (
-                  <button
-                    key={option.id}
-                    type="button"
-                    aria-pressed={isSelected}
-                    onClick={() => setActiveFilter(option.id)}
-                    className={cn(
-                      'cursor-pointer rounded-full border px-4 py-1.5 text-xs transition-colors',
-                      isSelected
-                        ? 'border-ink bg-ink text-cream'
-                        : 'border-line bg-cream text-ink-2 hover:border-ink',
-                    )}
-                  >
-                    {option.labelFa}
-                  </button>
-                );
-              })}
-            </div>
-
-            {filteredReviews.length === 0 ? (
+            {reviews.length === 0 ? (
               <div className="border border-line bg-sand/40 p-8 text-center">
                 <p className="text-sm text-ink-2">
-                  هنوز نظری با این فیلتر ثبت نشده است.
+                  هنوز نظری برای این عطر ثبت نشده است.
                 </p>
               </div>
             ) : (
               <ul className="space-y-4">
-                {filteredReviews.map((review) => (
+                {reviews.map((review) => (
                   <li
                     key={review.id}
                     className="space-y-4 border border-line bg-white p-6"
                   >
                     <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
-                      <div className="flex items-center gap-2">
-                        <span className="font-semibold text-ink">
-                          {review.authorFa}
-                        </span>
-                        {review.verifiedBuyer ? (
-                          <span className="text-muted-foreground">
-                            · خریدار تأییدشده
-                          </span>
-                        ) : null}
-                      </div>
+                      <span className="font-semibold text-ink">
+                        {review.authorFa}
+                      </span>
 
                       <span className="text-muted-foreground">
                         {review.dateJalali}
@@ -266,7 +219,7 @@ export function ReviewsSection({
                 htmlFor="review-author"
                 className="text-xs font-medium text-ink"
               >
-                نام شما
+                نام
               </label>
               <Input
                 id="review-author"
@@ -280,21 +233,9 @@ export function ReviewsSection({
 
             <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
               {[
-                {
-                  label: 'امتیاز کلی',
-                  value: rating,
-                  setter: setRating,
-                },
-                {
-                  label: 'ماندگاری',
-                  value: longevity,
-                  setter: setLongevity,
-                },
-                {
-                  label: 'پخش بو',
-                  value: sillage,
-                  setter: setSillage,
-                },
+                { label: 'امتیاز کلی', value: rating, setter: setRating },
+                { label: 'ماندگاری', value: longevity, setter: setLongevity },
+                { label: 'پخش بو', value: sillage, setter: setSillage },
                 {
                   label: 'ارزش خرید',
                   value: valueScore,
@@ -344,13 +285,13 @@ export function ReviewsSection({
               <button
                 type="button"
                 onClick={() => setModalOpen(false)}
-                className="border border-line px-4 py-2.5 text-xs text-ink hover:border-ink"
+                className="cursor-pointer border border-line px-4 py-2.5 text-xs text-ink hover:border-ink"
               >
                 انصراف
               </button>
               <button
                 type="submit"
-                className="bg-ink px-6 py-2.5 text-xs font-medium text-cream hover:bg-ink-2"
+                className="cursor-pointer bg-ink px-6 py-2.5 text-xs font-medium text-cream hover:bg-ink-2"
               >
                 ثبت نظر
               </button>

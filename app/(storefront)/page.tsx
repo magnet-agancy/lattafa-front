@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import { cacheLife, cacheTag } from 'next/cache';
 
 import { CollectionSlider } from '@/features/home/components/collection-slider';
+import { FeaturedCampaignBanner } from '@/features/home/components/featured-campaign-banner';
 import { FragranceFamilyGrid } from '@/features/home/components/fragrance-family-grid';
 import { GenderGrid } from '@/features/home/components/gender-grid';
 import type { HeroSlide } from '@/features/home/components/hero-carousel';
@@ -110,11 +111,12 @@ export default async function HomePage() {
       />
 
       <HeroCarousel slides={HERO_SLIDES} />
+      <ProductTabsSection bestsellers={bestsellers} newArrivals={newArrivals} />
+      <CollectionSlider collections={collections} />
+      <FragranceFamilyGrid families={families} />
+      <FeaturedCampaignBanner />
       <GenderGrid />
       <SeasonGrid />
-      <FragranceFamilyGrid families={families} />
-      <CollectionSlider collections={collections} />
-      <ProductTabsSection bestsellers={bestsellers} newArrivals={newArrivals} />
       <ScentFinderAndAuthBanner />
       <TrustBadgesStrip />
       <TestimonialsSection />

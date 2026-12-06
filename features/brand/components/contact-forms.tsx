@@ -220,7 +220,7 @@ export function ContactForms() {
       </section>
 
       {/* Dark Noir Wholesale Inquiry Section */}
-      <section className="bg-noir py-14 text-noir-text lg:py-20">
+      <section className="mb-16 bg-noir py-14 text-noir-text lg:mb-24 lg:py-20">
         <div className="mx-auto grid max-w-[1440px] gap-10 px-4 sm:px-6 lg:grid-cols-12 lg:px-16">
           <div className="space-y-3 lg:col-span-5">
             <p className="text-xs font-medium tracking-[0.1em] text-gold">

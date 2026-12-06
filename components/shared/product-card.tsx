@@ -3,6 +3,7 @@ import Link from 'next/link';
 
 import { AtelierImage } from '@/components/shared/atelier-image';
 import { QuickAddButton } from '@/components/shared/quick-add-button';
+import { WishlistToggleButton } from '@/components/shared/wishlist-toggle-button';
 import { formatToman, toPersianDigits } from '@/lib/format';
 import type { Gender, PerfumeProduct, Season } from '@/types/domain';
 
@@ -48,7 +49,7 @@ export function ProductCard({ product, eager = false }: ProductCardProps) {
           />
         </Link>
 
-        {/* Badges */}
+        {/* Badges (top-right in RTL) */}
         {product.badges.length > 0 ? (
           <div className="pointer-events-none absolute start-3 top-3 flex flex-wrap gap-1.5">
             {product.badges.slice(0, 1).map((badge) => {
@@ -70,9 +71,21 @@ export function ProductCard({ product, eager = false }: ProductCardProps) {
           </div>
         ) : null}
 
+        {/* Global Wishlist Heart Toggle (top-left in RTL) */}
+        <WishlistToggleButton
+          slug={product.slug}
+          nameFa={product.nameFa}
+          className="absolute end-2 top-2"
+        />
+
+        {/* Mobile Square "+" Quick-Add Button (bottom-left in RTL) */}
+        <div className="absolute end-3 bottom-3 lg:hidden">
+          <QuickAddButton product={product} variant="icon" />
+        </div>
+
         {/* Desktop Quick Add Bar */}
         <div className="absolute inset-x-3 bottom-3 hidden opacity-0 transition-opacity duration-200 group-focus-within:opacity-100 group-hover:opacity-100 lg:block">
-          <QuickAddButton product={product} />
+          <QuickAddButton product={product} variant="bar" />
         </div>
       </div>
 

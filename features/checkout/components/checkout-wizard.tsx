@@ -232,15 +232,22 @@ export function CheckoutWizard({
 
   return (
     <div className="mx-auto max-w-[1440px] space-y-10 px-4 py-8 sm:px-6 lg:px-16 lg:py-12">
-      {/* 4-Step Progress Bar */}
+      {/* 4-Step Progress Bar with Connecting Lines */}
       <nav aria-label="مراحل تسویه حساب">
-        <ol className="flex items-center justify-between gap-2 border-b border-line pb-6 sm:justify-center sm:gap-6">
-          {STEPS.map((item) => {
+        <ol className="mx-auto flex max-w-2xl items-center border-b border-line pb-6">
+          {STEPS.map((item, index) => {
             const isCompleted = step > item.num;
             const isCurrent = step === item.num;
+            const isLast = index === STEPS.length - 1;
 
             return (
-              <li key={item.num} className="flex items-center gap-2">
+              <li
+                key={item.num}
+                className={cn(
+                  'flex items-center',
+                  isLast ? 'shrink-0' : 'flex-1',
+                )}
+              >
                 <button
                   type="button"
                   disabled={item.num > step}
@@ -250,7 +257,7 @@ export function CheckoutWizard({
                     }
                   }}
                   className={cn(
-                    'flex items-center gap-2 text-xs transition-colors',
+                    'flex shrink-0 items-center gap-2 text-xs transition-colors',
                     item.num <= step ? 'cursor-pointer' : 'cursor-default',
                   )}
                 >
@@ -272,7 +279,7 @@ export function CheckoutWizard({
                   </span>
                   <span
                     className={cn(
-                      'hidden sm:inline',
+                      'hidden whitespace-nowrap sm:inline',
                       isCurrent
                         ? 'font-semibold text-ink'
                         : 'text-muted-foreground',
@@ -281,6 +288,16 @@ export function CheckoutWizard({
                     {item.labelFa}
                   </span>
                 </button>
+
+                {!isLast ? (
+                  <span
+                    aria-hidden={true}
+                    className={cn(
+                      'mx-2 h-px flex-1 sm:mx-4',
+                      isCompleted ? 'bg-ink' : 'bg-line',
+                    )}
+                  />
+                ) : null}
               </li>
             );
           })}
