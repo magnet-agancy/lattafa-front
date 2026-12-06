@@ -12,44 +12,43 @@ export const metadata: Metadata = {
 
 const BRAND_PILLARS = [
   {
-    number: '۰۱',
+    numberFa: '۱',
     titleFa: 'اصالت',
     bodyFa: 'هیچ کالایی از بازار آزاد یا واسطه تهیه نمی‌شود.',
   },
   {
-    number: '۰۲',
+    numberFa: '۲',
     titleFa: 'نگهداری درست',
-    bodyFa: 'انبار با دمای کنترل‌شده و دور از نور مستقیم خورشید.',
+    bodyFa: 'انبار با دمای کنترل‌شده، دور از نور مستقیم.',
   },
   {
-    number: '۰۳',
+    numberFa: '۳',
     titleFa: 'قیمت منصفانه',
     bodyFa: 'قیمت مصرف‌کننده یکسان در همه فروشندگان مجاز.',
   },
 ] as const;
 
 const MILESTONES = [
-  { year: '1980s', labelFa: 'تأسیس خانه عطر لطافه در امارات متحده عربی' },
-  { year: '۱۴۰۰', labelFa: 'آغاز همکاری رسمی در ایران' },
-  { year: '۱۴۰۳', labelFa: 'راه‌اندازی برچسب اصالت هولوگرام و QR' },
-  { year: '۱۴۰۵', labelFa: 'افتتاح فروشگاه آنلاین رسمی لطافه ایران' },
+  { yearFa: 'دهه ۱۹۸۰', labelFa: 'تأسیس لطافه در امارات' },
+  { yearFa: '۱۴۰۰', labelFa: 'آغاز همکاری رسمی در ایران' },
+  { yearFa: '۱۴۰۳', labelFa: 'راه‌اندازی برچسب اصالت QR' },
+  { yearFa: '۱۴۰۵', labelFa: 'فروشگاه آنلاین رسمی' },
 ] as const;
 
 export default function AboutPage() {
   return (
-    <article className="mx-auto max-w-[1440px] space-y-16 px-4 py-10 sm:px-6 lg:space-y-24 lg:px-16 lg:py-16">
-      {/* Hero Intro */}
-      <header className="grid gap-8 lg:grid-cols-12 lg:items-end">
-        <div className="space-y-4 lg:col-span-7">
-          <p className="text-xs font-medium tracking-[0.1em] text-gold-text">
-            داستان ما · نمایندگی رسمی
-          </p>
-          <h1 className="text-3xl leading-[1.3] font-semibold text-ink lg:text-[44px]">
-            میراث عطرسازی عربی، از دبی تا ایران
-          </h1>
-        </div>
+    <article className="mx-auto max-w-[1440px] space-y-16 px-4 py-12 sm:px-6 lg:space-y-24 lg:px-16 lg:py-20">
+      {/* Centered Editorial Hero (Matches Design) */}
+      <header className="mx-auto max-w-2xl space-y-5 text-center">
+        <p className="text-xs font-medium tracking-[0.1em] text-gold-text">
+          داستان ما
+        </p>
 
-        <p className="text-sm leading-8 text-ink-2 lg:col-span-5">
+        <h1 className="text-3xl leading-[1.35] font-semibold text-ink lg:text-[44px]">
+          میراث عطرسازی عربی، از دبی تا ایران
+        </h1>
+
+        <p className="mx-auto max-w-xl text-sm leading-8 text-ink-2 sm:text-base">
           لطافه در امارات متحده عربی پایه‌گذاری شد و امروز یکی از
           شناخته‌شده‌ترین خانه‌های عطر خاورمیانه است. ما نمایندگی رسمی این برند
           در ایران هستیم و هر بطری را مستقیم از لطافه وارد می‌کنیم.
@@ -57,69 +56,76 @@ export default function AboutPage() {
       </header>
 
       {/* Full-Width Atelier Visual */}
-      <div className="relative aspect-[16/7] w-full overflow-hidden border border-line bg-sand">
+      <div className="relative aspect-[16/7] w-full overflow-hidden bg-sand">
         <AtelierImage
           src="/images/brand/atelier-dubai.webp"
           alt="آتلیه لطافه در دبی"
-          placeholderLabel="full-width Lattafa atelier / Dubai"
-          sizes="100vw"
+          placeholderLabel="full-width · Lattafa atelier / Dubai"
+          sizes="(max-width: 1440px) 100vw, 1312px"
           priority={true}
         />
       </div>
 
-      {/* Official Import & Certificates */}
-      <section className="grid gap-10 lg:grid-cols-12 lg:items-center">
+      {/* Official Representation + Certificate & IRC Cards */}
+      <section className="grid gap-10 lg:grid-cols-12 lg:items-center lg:gap-14">
         <div className="space-y-5 lg:col-span-5">
           <p className="text-xs font-medium tracking-[0.1em] text-gold-text">
-            تنها مسیر رسمی ورود لطافه به ایران
+            نمایندگی رسمی
           </p>
-          <h2 className="text-2xl font-semibold text-ink lg:text-[32px]">
-            واردات مستقیم با مجوز رسمی و کد IRC
+
+          <h2 className="text-2xl leading-[1.4] font-semibold text-ink lg:text-[32px]">
+            تنها مسیر رسمی ورود لطافه به ایران
           </h2>
+
           <p className="text-sm leading-8 text-ink-2">
             قرارداد نمایندگی ما با لطافه امارات ثبت شده است. محصولات با مجوز
             سازمان غذا و دارو و کد IRC وارد می‌شوند و روی هر بسته برچسب اصالت با
-            کد یکتا و QR قرار دارد.
+            کد یکتا قرار دارد.
           </p>
+
           <div className="pt-2">
             <Link
               href="/authenticity"
-              className="inline-flex items-center justify-center bg-ink px-7 py-3 text-xs font-medium text-cream transition-colors hover:bg-ink-2"
+              className="inline-flex items-center justify-center border border-ink bg-cream px-7 py-3 text-xs font-medium text-ink transition-colors hover:bg-ink hover:text-cream"
             >
               استعلام اصالت محصول
             </Link>
           </div>
         </div>
 
-        <div className="grid gap-4 sm:grid-cols-2 lg:col-span-7">
-          <div className="relative aspect-[3/4] overflow-hidden border border-line bg-sand">
-            <AtelierImage
-              src="/images/brand/representation-certificate.webp"
-              alt="گواهی نمایندگی رسمی لطافه"
-              placeholderLabel="certificate of representation (scan)"
-              sizes="(max-width: 1024px) 50vw, 25vw"
-            />
+        <div className="grid gap-5 sm:grid-cols-2 lg:col-span-7">
+          <div className="relative aspect-[3/4] overflow-hidden border border-gold-text/60 bg-white p-3">
+            <div className="relative h-full w-full overflow-hidden bg-white">
+              <AtelierImage
+                src="/images/brand/representation-certificate.webp"
+                alt="گواهی نمایندگی رسمی لطافه"
+                placeholderLabel="certificate of representation (scan)"
+                sizes="(max-width: 1024px) 50vw, 25vw"
+                className="bg-white bg-none"
+              />
+            </div>
           </div>
-          <div className="relative aspect-[3/4] overflow-hidden border border-line bg-sand">
-            <AtelierImage
-              src="/images/brand/irc-import-permit.webp"
-              alt="مجوز واردات سازمان غذا و دارو و کد IRC"
-              placeholderLabel="IRC / FDA import permit (scan)"
-              sizes="(max-width: 1024px) 50vw, 25vw"
-            />
+
+          <div className="relative aspect-[3/4] overflow-hidden border border-line bg-white p-3">
+            <div className="relative h-full w-full overflow-hidden bg-white">
+              <AtelierImage
+                src="/images/brand/irc-import-permit.webp"
+                alt="مجوز واردات سازمان غذا و دارو و کد IRC"
+                placeholderLabel="IRC / FDA import permit (scan)"
+                sizes="(max-width: 1024px) 50vw, 25vw"
+                className="bg-white bg-none"
+              />
+            </div>
           </div>
         </div>
       </section>
 
-      {/* 3 Brand Pillars */}
-      <section className="grid border-s border-t border-line md:grid-cols-3">
+      {/* 3 Brand Pillars (Numerals without leading zeros: ۱، ۲، ۳) */}
+      <section className="grid gap-8 border-y border-line py-12 md:grid-cols-3 md:gap-10">
         {BRAND_PILLARS.map((pillar) => (
-          <div
-            key={pillar.number}
-            className="space-y-3 border-e border-b border-line bg-cream p-8"
-          >
-            <span className="font-display text-3xl text-gold-text">
-              {pillar.number}
+          <div key={pillar.numberFa} className="space-y-3">
+            <span className="block text-2xl font-semibold text-gold-text">
+              {pillar.numberFa}
             </span>
             <h3 className="text-lg font-semibold text-ink">{pillar.titleFa}</h3>
             <p className="text-sm leading-7 text-ink-2">{pillar.bodyFa}</p>
@@ -127,8 +133,8 @@ export default function AboutPage() {
         ))}
       </section>
 
-      {/* Timeline */}
-      <section className="space-y-8 border-t border-line pt-12">
+      {/* Timeline (Persian numerals) */}
+      <section className="space-y-8">
         <h2 className="text-2xl font-semibold text-ink lg:text-[32px]">
           مسیر ما
         </h2>
@@ -136,11 +142,11 @@ export default function AboutPage() {
         <ol className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
           {MILESTONES.map((item) => (
             <li
-              key={item.year}
-              className="space-y-2 border-t-2 border-ink pt-4"
+              key={item.yearFa}
+              className="space-y-2 border-t border-line pt-5"
             >
-              <p className="font-display text-2xl font-medium text-gold-text">
-                {item.year}
+              <p className="text-xl font-semibold text-gold-text">
+                {item.yearFa}
               </p>
               <p className="text-sm leading-7 text-ink">{item.labelFa}</p>
             </li>

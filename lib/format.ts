@@ -13,15 +13,6 @@ export function formatNumberFa(value: number): string {
   return persianNumberFormatter.format(value);
 }
 
-export function formatPricePerMl(priceToman: number, volumeMl: number): string {
-  if (volumeMl <= 0) {
-    return '';
-  }
-
-  const perMl = Math.round(priceToman / volumeMl);
-  return `هر میلی‌لیتر ${formatToman(perMl)}`;
-}
-
 export function normalizeSearchText(input: string): string {
   return input
     .trim()

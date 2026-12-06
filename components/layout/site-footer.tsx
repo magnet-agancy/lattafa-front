@@ -14,15 +14,6 @@ const FOOTER_COLUMNS = [
     ],
   },
   {
-    title: 'خدمات مشتریان',
-    links: [
-      { href: '/faq', label: 'سؤالات متداول' },
-      { href: '/policies/shipping-returns', label: 'ارسال و مرجوعی' },
-      { href: '/track-order', label: 'پیگیری سفارش' },
-      { href: '/contact', label: 'تماس با ما' },
-    ],
-  },
-  {
     title: 'لطافه',
     links: [
       { href: '/about', label: 'درباره ما' },
@@ -32,7 +23,73 @@ const FOOTER_COLUMNS = [
       { href: '/policies/terms', label: 'قوانین و مقررات' },
     ],
   },
+  {
+    title: 'خدمات مشتریان',
+    links: [
+      { href: '/faq', label: 'سؤالات متداول' },
+      { href: '/policies/shipping-returns', label: 'ارسال و مرجوعی' },
+      { href: '/track-order', label: 'پیگیری سفارش' },
+      { href: '/contact', label: 'تماس با ما' },
+    ],
+  },
 ];
+
+function InstagramIcon() {
+  return (
+    <svg
+      width="18"
+      height="18"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="1.6"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden={true}
+    >
+      <rect width="20" height="20" x="2" y="2" rx="5" ry="5" />
+      <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
+      <line x1="17.5" x2="17.51" y1="6.5" y2="6.5" />
+    </svg>
+  );
+}
+
+function TelegramIcon() {
+  return (
+    <svg
+      width="18"
+      height="18"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="1.6"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden={true}
+    >
+      <path d="m22 2-7 20-4-9-9-4Z" />
+      <path d="M22 2 11 13" />
+    </svg>
+  );
+}
+
+function WhatsAppIcon() {
+  return (
+    <svg
+      width="18"
+      height="18"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="1.6"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden={true}
+    >
+      <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z" />
+    </svg>
+  );
+}
 
 export function SiteFooter() {
   return (
@@ -73,7 +130,7 @@ export function SiteFooter() {
             </form>
           </div>
 
-          {/* 3 Link Columns */}
+          {/* 3 Link Columns (فروشگاه · لطافه · خدمات مشتریان) */}
           <div className="grid grid-cols-2 gap-8 sm:grid-cols-3 lg:col-span-7">
             {FOOTER_COLUMNS.map((column) => (
               <div key={column.title} className="space-y-4">
@@ -97,7 +154,7 @@ export function SiteFooter() {
           </div>
         </div>
 
-        {/* Bottom Trust & Legal Strip */}
+        {/* Bottom Trust & Social Strip */}
         <div className="mt-14 flex flex-col items-center justify-between gap-6 border-t border-noir-text/15 pt-8 lg:flex-row">
           <div className="flex flex-wrap items-center justify-center gap-3">
             <div className="flex h-16 w-16 items-center justify-center bg-white text-[11px] font-medium text-ink">
@@ -119,33 +176,34 @@ export function SiteFooter() {
             <span>نمایندگی رسمی لطافه در ایران</span>
           </div>
 
-          <div className="flex flex-col items-center gap-1 text-xs text-noir-text/60 lg:items-end">
-            <div className="flex items-center gap-3">
+          <div className="flex flex-col items-center gap-3 text-xs text-noir-text/60 lg:items-end">
+            <div className="flex items-center gap-2.5">
               <a
                 href="https://instagram.com"
                 target="_blank"
                 rel="noreferrer"
-                className="hover:text-gold"
+                aria-label="اینستاگرام لطافه ایران"
+                className="inline-flex size-9 items-center justify-center border border-noir-text/20 text-noir-text/80 transition-colors hover:border-gold hover:text-gold"
               >
-                اینستاگرام
+                <InstagramIcon />
               </a>
-              <span aria-hidden={true}>·</span>
               <a
                 href="https://t.me"
                 target="_blank"
                 rel="noreferrer"
-                className="hover:text-gold"
+                aria-label="تلگرام لطافه ایران"
+                className="inline-flex size-9 items-center justify-center border border-noir-text/20 text-noir-text/80 transition-colors hover:border-gold hover:text-gold"
               >
-                تلگرام
+                <TelegramIcon />
               </a>
-              <span aria-hidden={true}>·</span>
               <a
                 href="https://wa.me"
                 target="_blank"
                 rel="noreferrer"
-                className="hover:text-gold"
+                aria-label="واتساپ لطافه ایران"
+                className="inline-flex size-9 items-center justify-center border border-noir-text/20 text-noir-text/80 transition-colors hover:border-gold hover:text-gold"
               >
-                واتساپ
+                <WhatsAppIcon />
               </a>
             </div>
             <p>© ۱۴۰۵ — تمام حقوق محفوظ است</p>

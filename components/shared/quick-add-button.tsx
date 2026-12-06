@@ -11,10 +11,15 @@ import type { PerfumeProduct } from '@/types/domain';
 
 interface QuickAddButtonProps {
   product: PerfumeProduct;
+  variant?: 'bar' | 'icon';
   className?: string;
 }
 
-export function QuickAddButton({ product, className }: QuickAddButtonProps) {
+export function QuickAddButton({
+  product,
+  variant = 'bar',
+  className,
+}: QuickAddButtonProps) {
   const router = useRouter();
   const addItem = useCartStore((state) => state.addItem);
   const [status, setStatus] = useState<'idle' | 'adding' | 'added'>('idle');
@@ -55,6 +60,33 @@ export function QuickAddButton({ product, className }: QuickAddButtonProps) {
     }, 350);
   }
 
+  if (variant === 'icon') {
+    if (!product.inStock) {
+      return null;
+    }
+
+    return (
+      <button
+        type="button"
+        onClick={handleQuickAdd}
+        disabled={status !== 'idle'}
+        aria-label={`افزودن سریع ${product.nameFa} به سبد`}
+        className={cn(
+          'inline-flex size-10 cursor-pointer items-center justify-center bg-cream text-ink shadow-xs transition-colors hover:bg-ink hover:text-cream disabled:opacity-70',
+          className,
+        )}
+      >
+        {status === 'adding' ? (
+          <Loader2 aria-hidden={true} className="size-4 animate-spin" />
+        ) : status === 'added' ? (
+          <Check aria-hidden={true} className="size-4 text-success" />
+        ) : (
+          <Plus aria-hidden={true} className="size-4" />
+        )}
+      </button>
+    );
+  }
+
   if (!product.inStock) {
     return (
       <button
@@ -76,7 +108,7 @@ export function QuickAddButton({ product, className }: QuickAddButtonProps) {
       onClick={handleQuickAdd}
       disabled={status !== 'idle'}
       className={cn(
-        'inline-flex w-full items-center justify-center gap-1.5 border border-ink bg-cream/95 px-4 py-2.5 text-xs font-medium text-ink transition-colors hover:bg-ink hover:text-cream',
+        'inline-flex w-full cursor-pointer items-center justify-center gap-1.5 border border-ink bg-cream/95 px-4 py-2.5 text-xs font-medium text-ink transition-colors hover:bg-ink hover:text-cream',
         className,
       )}
     >

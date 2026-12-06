@@ -163,7 +163,7 @@ function FilterFields({ facets }: FilterFieldsProps) {
                 className={cn(
                   'flex min-w-0 flex-col items-center gap-1.5 border px-1 py-2.5 text-[11px] transition-colors',
                   isSelected
-                    ? 'border-ink bg-ink text-cream'
+                    ? 'border-ink bg-ink text-gold'
                     : 'border-line bg-cream text-ink hover:border-ink',
                 )}
               >
@@ -196,7 +196,7 @@ function FilterFields({ facets }: FilterFieldsProps) {
                 className={cn(
                   'border py-2 text-xs transition-colors',
                   isSelected
-                    ? 'border-ink bg-ink text-cream'
+                    ? 'border-ink bg-ink text-gold'
                     : 'border-line bg-cream text-ink hover:border-ink',
                 )}
               >
@@ -228,7 +228,7 @@ function FilterFields({ facets }: FilterFieldsProps) {
                 className={cn(
                   'rounded-full border px-3 py-1 text-xs transition-colors',
                   isSelected
-                    ? 'border-ink bg-ink text-cream'
+                    ? 'border-ink bg-ink text-gold'
                     : 'border-line bg-cream text-ink-2 hover:border-ink',
                 )}
               >
@@ -260,7 +260,7 @@ function FilterFields({ facets }: FilterFieldsProps) {
                 className={cn(
                   'rounded-full border px-3 py-1 text-xs transition-colors',
                   isSelected
-                    ? 'border-ink bg-ink text-cream'
+                    ? 'border-ink bg-ink text-gold'
                     : 'border-line bg-cream text-ink-2 hover:border-ink',
                 )}
               >
@@ -363,7 +363,7 @@ function FilterFields({ facets }: FilterFieldsProps) {
                 className={cn(
                   'rounded-full border px-3 py-1 text-xs transition-colors',
                   isSelected
-                    ? 'border-ink bg-ink text-cream'
+                    ? 'border-ink bg-ink text-gold'
                     : 'border-line bg-cream text-ink-2 hover:border-ink',
                 )}
               >
@@ -395,7 +395,7 @@ function FilterFields({ facets }: FilterFieldsProps) {
                 className={cn(
                   'border px-3 py-1.5 text-xs transition-colors',
                   isSelected
-                    ? 'border-ink bg-ink text-cream'
+                    ? 'border-ink bg-ink text-gold'
                     : 'border-line bg-cream text-ink hover:border-ink',
                 )}
               >
@@ -481,7 +481,7 @@ function FilterFields({ facets }: FilterFieldsProps) {
                 className={cn(
                   'border px-1 py-2 text-[11px] transition-colors',
                   isSelected
-                    ? 'border-ink bg-ink text-cream'
+                    ? 'border-ink bg-ink text-gold'
                     : 'border-line bg-cream text-ink hover:border-ink',
                 )}
               >
@@ -506,7 +506,7 @@ export function CatalogDesktopSidebar({ facets }: FilterFieldsProps) {
 
   return (
     <aside aria-label="فیلترهای فروشگاه" className="hidden min-w-0 lg:block">
-      <div className="sticky top-24 max-h-[calc(100dvh-7rem)] overflow-x-hidden overflow-y-auto pe-2">
+      <div className="atelier-scrollbar sticky top-24 max-h-[calc(100dvh-7rem)] overflow-x-hidden overflow-y-auto pe-3">
         <div className="mb-5 flex items-center justify-between border-b border-line pb-3">
           <h2 className="text-sm font-semibold text-ink">فیلترها</h2>
           {activeCount > 0 ? (

@@ -62,16 +62,10 @@ function SheetContent({
         {showCloseButton && (
           <SheetPrimitive.Close
             data-slot="sheet-close"
-            render={
-              <Button
-                variant="ghost"
-                className="absolute top-4 right-4 bg-secondary"
-                size="icon-sm"
-              />
-            }
+            className="absolute end-4 top-3.5 inline-flex size-8 cursor-pointer items-center justify-center text-muted-foreground transition-colors hover:bg-sand hover:text-ink focus-visible:outline-2 focus-visible:outline-gold-text"
           >
-            <XIcon />
-            <span className="sr-only">Close</span>
+            <XIcon className="size-4" />
+            <span className="sr-only">بستن</span>
           </SheetPrimitive.Close>
         )}
       </SheetPrimitive.Popup>

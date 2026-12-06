@@ -22,15 +22,12 @@ import {
   DialogTitle,
 } from '@/components/ui/dialog';
 import { QuantityStepper } from '@/components/ui/number-field';
-import {
-  formatNumberFa,
-  formatPricePerMl,
-  formatToman,
-  toPersianDigits,
-} from '@/lib/format';
+import { formatNumberFa, formatToman, toPersianDigits } from '@/lib/format';
 import type { LiveVariantInventory } from '@/lib/mock-api';
+import { useIsHydrated } from '@/lib/use-is-hydrated';
 import { cn } from '@/lib/utils';
 import { useCartStore } from '@/stores/cart-store';
+import { useWishlistStore } from '@/stores/wishlist-store';
 import type { PerfumeProduct } from '@/types/domain';
 
 interface ProductBuyBoxProps {
@@ -46,16 +43,20 @@ export function ProductBuyBox({
 }: ProductBuyBoxProps) {
   const router = useRouter();
   const buyBoxRef = useRef<HTMLDivElement>(null);
+  const isHydrated = useIsHydrated();
 
   const addItem = useCartStore((state) => state.addItem);
   const setCartGiftWrap = useCartStore((state) => state.setGiftWrap);
+
+  const wishlistSlugs = useWishlistStore((state) => state.slugs);
+  const toggleWishlistSlug = useWishlistStore((state) => state.toggleSlug);
+  const wishlisted = isHydrated && wishlistSlugs.includes(product.slug);
 
   const [selectedVariantId, setSelectedVariantId] = useState(
     product.variants[0]?.id ?? '',
   );
   const [quantity, setQuantity] = useState(1);
   const [giftWrap, setGiftWrap] = useState(false);
-  const [wishlisted, setWishlisted] = useState(false);
   const [addStatus, setAddStatus] = useState<'idle' | 'adding' | 'added'>(
     'idle',
   );
@@ -87,7 +88,6 @@ export function ProductBuyBox({
       ? Math.round(((compareAtPrice - currentPrice) / compareAtPrice) * 100)
       : 0;
 
-  // Toggle sticky bar cleanly via IntersectionObserver (no scroll listener jank)
   useEffect(() => {
     const node = buyBoxRef.current;
     if (!node) {
@@ -153,6 +153,15 @@ export function ProductBuyBox({
 
       window.setTimeout(() => setAddStatus('idle'), 900);
     }, 350);
+  }
+
+  function handleToggleWishlist() {
+    const added = toggleWishlistSlug(product.slug);
+    toast(
+      added
+        ? `${product.nameFa} به علاقه‌مندی‌ها اضافه شد`
+        : `${product.nameFa} از علاقه‌مندی‌ها حذف شد`,
+    );
   }
 
   async function handleShare() {
@@ -251,7 +260,7 @@ export function ProductBuyBox({
         ) : null}
 
         {/* Pricing Block */}
-        <div className="space-y-1.5 border-y border-line py-4">
+        <div className="border-y border-line py-4">
           <div className="flex flex-wrap items-baseline gap-3">
             <span className="text-2xl font-semibold text-ink">
               {formatToman(currentPrice)}
@@ -269,12 +278,6 @@ export function ProductBuyBox({
               </span>
             ) : null}
           </div>
-
-          {baseVariant && baseVariant.volumeMl > 0 ? (
-            <p className="text-xs text-muted-foreground">
-              {formatPricePerMl(currentPrice, baseVariant.volumeMl)}
-            </p>
-          ) : null}
         </div>
 
         {/* Quantity + Primary CTAs */}
@@ -336,21 +339,14 @@ export function ProductBuyBox({
             <button
               type="button"
               aria-pressed={wishlisted}
-              onClick={() => {
-                setWishlisted((prev) => !prev);
-                toast(
-                  wishlisted
-                    ? `${product.nameFa} از علاقه‌مندی‌ها حذف شد`
-                    : `${product.nameFa} به علاقه‌مندی‌ها اضافه شد`,
-                );
-              }}
+              onClick={handleToggleWishlist}
               className="inline-flex cursor-pointer items-center gap-1.5 transition-colors hover:text-gold-text"
             >
               <Heart
                 aria-hidden={true}
                 className={cn(
-                  'size-4',
-                  wishlisted ? 'fill-sale text-sale' : '',
+                  'size-4 transition-colors',
+                  wishlisted ? 'fill-ink text-ink' : '',
                 )}
               />
               <span>علاقه‌مندی</span>
@@ -367,7 +363,7 @@ export function ProductBuyBox({
           </div>
         </div>
 
-        {/* Trust Bullets (Direction A) */}
+        {/* Trust Bullets */}
         <ul className="grid grid-cols-1 gap-2.5 text-xs text-ink-2 sm:grid-cols-2">
           <li className="flex items-center gap-2">
             <span
@@ -466,7 +462,7 @@ export function ProductBuyBox({
         </DialogContent>
       </Dialog>
 
-      {/* Sticky Bar on Scroll (Desktop top below header · Mobile bottom above MobileBottomNav) */}
+      {/* Sticky Bar on Scroll */}
       <div
         aria-hidden={!showStickyBar}
         className={cn(

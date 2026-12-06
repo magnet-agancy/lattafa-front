@@ -109,16 +109,17 @@
 
 /* Announcement bar ticker (pure CSS, pauses on hover/focus) */
 @keyframes atelier-ticker {
-  0% {
-    transform: translateX(0);
+  from {
+    transform: translate3d(-50%, 0, 0);
   }
-  100% {
-    transform: translateX(50%);
+  to {
+    transform: translate3d(0, 0, 0);
   }
 }
 
 .animate-atelier-ticker {
-  animation: atelier-ticker 28s linear infinite;
+  animation: atelier-ticker 32s linear infinite;
+  will-change: transform;
 }
 
 .animate-atelier-ticker:hover,
@@ -157,4 +158,26 @@
   .animate-atelier-ticker .animate-hero-progress {
     animation: none !important;
   }
+}
+
+.atelier-scrollbar {
+  scrollbar-width: thin;
+  scrollbar-color: var(--line) transparent;
+}
+
+.atelier-scrollbar::-webkit-scrollbar {
+  width: 4px;
+}
+
+.atelier-scrollbar::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.atelier-scrollbar::-webkit-scrollbar-thumb {
+  background-color: var(--line);
+  border-radius: 999px;
+}
+
+.atelier-scrollbar:hover::-webkit-scrollbar-thumb {
+  background-color: var(--gold-text);
 }

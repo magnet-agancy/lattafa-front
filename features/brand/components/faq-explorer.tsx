@@ -108,13 +108,12 @@ export function FaqExplorer({ categories, items }: FaqExplorerProps) {
       ) : (
         <Accordion
           defaultValue={visibleItems[0] ? [visibleItems[0].id] : []}
-          className="divide-y divide-line border-y border-line bg-white px-6"
+          className="w-full"
         >
           {visibleItems.map((item) => (
             <AccordionItem
               key={item.id}
               value={item.id}
-              className="border-none"
             >
               <AccordionTrigger className="py-5 text-start text-sm font-semibold text-ink hover:text-gold-text hover:no-underline">
                 {item.questionFa}
