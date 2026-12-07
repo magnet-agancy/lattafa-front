@@ -20,25 +20,48 @@ export function ProductCard({ product, eager = false }: ProductCardProps) {
     .map((season) => SEASON_LABELS[season])
     .join(' · ');
 
+  const hasHoverImage =
+    Boolean(product.images.hover) &&
+    product.images.hover !== product.images.primary;
+
   return (
     <article className="group flex flex-col">
       <div className="relative aspect-[4/5] overflow-hidden bg-sand">
         <Link
           href={`/perfumes/${product.slug}`}
-          className="block h-full w-full"
+          className={cn(
+            'relative block h-full w-full',
+            !product.inStock ? 'opacity-60 grayscale-[35%]' : '',
+          )}
           aria-label={`مشاهده ${product.nameFa}`}
         >
-          <AtelierImage
-            src={product.images.primary}
-            alt={`${product.nameFa} — ${product.nameEn}`}
-            placeholderLabel={`bottle · ${product.nameEn}`}
-            sizes="(max-width: 640px) 50vw, (max-width: 1024px) 33vw, 25vw"
-            priority={eager}
-            className={cn(
-              'transition-transform duration-[600ms] ease-[var(--ease-atelier)] group-hover:scale-[1.04]',
-              !product.inStock ? 'opacity-60 grayscale-[35%]' : '',
-            )}
-          />
+          {/* Primary Bottle Image */}
+          <div className="absolute inset-0">
+            <AtelierImage
+              src={product.images.primary}
+              alt={`${product.nameFa} — ${product.nameEn}`}
+              placeholderLabel={`bottle · ${product.nameEn}`}
+              sizes="(max-width: 640px) 50vw, (max-width: 1024px) 33vw, 25vw"
+              priority={eager}
+              className="transition-transform duration-[600ms] ease-[var(--ease-atelier)] group-hover:scale-[1.04]"
+            />
+          </div>
+
+          {/* Hover Lifestyle Image Overlay */}
+          {hasHoverImage ? (
+            <div
+              aria-hidden={true}
+              className="pointer-events-none absolute inset-0 bg-sand opacity-0 transition-opacity duration-500 ease-[var(--ease-atelier)] group-hover:opacity-100"
+            >
+              <AtelierImage
+                src={product.images.hover}
+                alt=""
+                placeholderLabel={`lifestyle · ${product.nameEn}`}
+                sizes="(max-width: 640px) 50vw, (max-width: 1024px) 33vw, 25vw"
+                className="transition-transform duration-[600ms] ease-[var(--ease-atelier)] group-hover:scale-[1.04]"
+              />
+            </div>
+          ) : null}
         </Link>
 
         {/* Top-start badge: Out-of-stock takes priority on all viewports */}

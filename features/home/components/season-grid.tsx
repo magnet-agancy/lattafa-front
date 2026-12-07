@@ -24,8 +24,12 @@ export function SeasonGrid() {
 
       <div className="grid grid-cols-2 border-s border-t border-line lg:grid-cols-4">
         {SEASON_VALUES.map((season) => (
-          <Link key={season} href={`/shop?season=${season}`} className="...">
-            <div className="...">
+          <Link
+            key={season}
+            href={`/shop?season=${season}`}
+            className="group flex flex-col items-center justify-center gap-3 border-e border-b border-line bg-cream px-4 py-8 text-center transition-colors hover:bg-sand/70 lg:py-12"
+          >
+            <div className="flex size-12 items-center justify-center rounded-full border border-line bg-cream text-ink transition-colors group-hover:border-gold-text group-hover:text-gold-text">
               <SeasonIcon season={season} className="size-6" />
             </div>
             <div className="space-y-1">
