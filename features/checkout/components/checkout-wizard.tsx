@@ -18,6 +18,7 @@ import type {
   ShippingMethodId,
 } from '@/features/checkout/schemas';
 import { newAddressSchema } from '@/features/checkout/schemas';
+import { IRAN_PROVINCES } from '@/lib/constants';
 import { formatNumberFa, formatToman, toPersianDigits } from '@/lib/format';
 import { useIsHydrated } from '@/lib/use-is-hydrated';
 import { cn } from '@/lib/utils';
@@ -46,19 +47,6 @@ const INITIAL_ADDRESSES: SavedAddress[] = [
     unit: 'پلاک ۸۸، طبقه ۳',
     postalCode: '1991145678',
   },
-];
-
-const PROVINCES = [
-  'تهران',
-  'اصفهان',
-  'فارس',
-  'خراسان رضوی',
-  'آذربایجان شرقی',
-  'البرز',
-  'مازندران',
-  'گیلان',
-  'کرمانشاه',
-  'ایلام',
 ];
 
 const STEPS = [
@@ -415,7 +403,7 @@ export function CheckoutWizard({
                         className="h-11 w-full border border-line bg-cream px-3 text-xs text-ink"
                         {...addressForm.register('province')}
                       >
-                        {PROVINCES.map((prov) => (
+                        {IRAN_PROVINCES.map((prov) => (
                           <option key={prov} value={prov}>
                             {prov}
                           </option>

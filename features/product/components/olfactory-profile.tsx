@@ -1,27 +1,21 @@
+// features/product/components/olfactory-profile.tsx
 import { Moon, Sun } from 'lucide-react';
 
 import { AtelierImage } from '@/components/shared/atelier-image';
 import { SeasonIcon } from '@/components/shared/season-icon';
+import {
+  GENDER_LABELS,
+  PDP_GENDER_ORDER,
+  SEASON_LABELS,
+  SEASON_VALUES,
+} from '@/lib/constants';
 import { formatNumberFa } from '@/lib/format';
 import { cn } from '@/lib/utils';
-import type { Gender, PerfumeProduct, Season } from '@/types/domain';
+import type { PerfumeProduct } from '@/types/domain';
 
 interface OlfactoryProfileProps {
   product: PerfumeProduct;
 }
-
-const ALL_SEASONS: Array<{ slug: Season; labelFa: string }> = [
-  { slug: 'spring', labelFa: 'بهار' },
-  { slug: 'summer', labelFa: 'تابستان' },
-  { slug: 'autumn', labelFa: 'پاییز' },
-  { slug: 'winter', labelFa: 'زمستان' },
-];
-
-const ALL_GENDERS: Array<{ slug: Gender; labelFa: string }> = [
-  { slug: 'men', labelFa: 'مردانه' },
-  { slug: 'unisex', labelFa: 'یونیسکس' },
-  { slug: 'women', labelFa: 'زنانه' },
-];
 
 function PerformanceMeter({
   labelFa,
@@ -155,7 +149,7 @@ export function OlfactoryProfile({ product }: OlfactoryProfileProps) {
 
         {/* Accords + Performance + Wearability Grid */}
         <div className="grid gap-10 border-t border-line pt-12 lg:grid-cols-12">
-          {/* Accords & Performance (Left/Start 7 cols) */}
+          {/* Accords & Performance (Start 7 cols) */}
           <div className="space-y-8 lg:col-span-7">
             <div className="space-y-3">
               <h3 className="text-xs font-semibold tracking-[0.06em] text-muted-foreground">
@@ -207,7 +201,7 @@ export function OlfactoryProfile({ product }: OlfactoryProfileProps) {
             </div>
           </div>
 
-          {/* Wearability Matrix (Right/End 5 cols) */}
+          {/* Wearability Matrix (End 5 cols) */}
           <div className="space-y-8 border-t border-line pt-8 lg:col-span-5 lg:border-s lg:border-t-0 lg:ps-10 lg:pt-0">
             {/* Suitable Seasons */}
             <div className="space-y-3.5">
@@ -216,12 +210,12 @@ export function OlfactoryProfile({ product }: OlfactoryProfileProps) {
               </h3>
 
               <div className="grid grid-cols-4 gap-3">
-                {ALL_SEASONS.map((season) => {
-                  const isActive = product.seasons.includes(season.slug);
+                {SEASON_VALUES.map((season) => {
+                  const isActive = product.seasons.includes(season);
 
                   return (
                     <div
-                      key={season.slug}
+                      key={season}
                       className="flex flex-col items-center gap-2 text-center"
                     >
                       <div
@@ -232,7 +226,7 @@ export function OlfactoryProfile({ product }: OlfactoryProfileProps) {
                             : 'border-line bg-cream text-muted-foreground/60',
                         )}
                       >
-                        <SeasonIcon season={season.slug} className="size-5" />
+                        <SeasonIcon season={season} className="size-5" />
                       </div>
                       <span
                         className={cn(
@@ -242,7 +236,7 @@ export function OlfactoryProfile({ product }: OlfactoryProfileProps) {
                             : 'text-muted-foreground',
                         )}
                       >
-                        {season.labelFa}
+                        {SEASON_LABELS[season]}
                       </span>
                     </div>
                   );
@@ -283,19 +277,19 @@ export function OlfactoryProfile({ product }: OlfactoryProfileProps) {
               </div>
             </div>
 
-            {/* 3 Discrete Gender Badges (Client Revision: replaces gradient spectrum) */}
+            {/* 3 Discrete Gender Badges */}
             <div className="space-y-3">
               <h3 className="text-xs font-semibold tracking-[0.06em] text-muted-foreground">
                 جنسیت
               </h3>
 
               <div className="grid grid-cols-3 gap-2">
-                {ALL_GENDERS.map((gender) => {
-                  const isActive = product.gender === gender.slug;
+                {PDP_GENDER_ORDER.map((gender) => {
+                  const isActive = product.gender === gender;
 
                   return (
                     <div
-                      key={gender.slug}
+                      key={gender}
                       aria-current={isActive ? 'true' : undefined}
                       className={cn(
                         'border py-2.5 text-center text-xs transition-colors',
@@ -304,7 +298,7 @@ export function OlfactoryProfile({ product }: OlfactoryProfileProps) {
                           : 'border-line bg-cream text-muted-foreground',
                       )}
                     >
-                      {gender.labelFa}
+                      {GENDER_LABELS[gender]}
                     </div>
                   );
                 })}

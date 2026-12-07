@@ -5,13 +5,11 @@ import { usePathname, useRouter } from 'next/navigation';
 import { toast } from 'sonner';
 
 import { MOCK_USER_PROFILE } from '@/features/account/data/mock-account';
-import { formatNumberFa } from '@/lib/format';
 import { cn } from '@/lib/utils';
 
 const ACCOUNT_NAV_ITEMS = [
-  { href: '/account', labelFa: 'پیشخوان', exact: true },
+  { href: '/account', labelFa: 'اطلاعات حساب', exact: true },
   { href: '/account/orders', labelFa: 'سفارش‌ها', exact: false },
-  { href: '/account/profile', labelFa: 'اطلاعات حساب', exact: true },
   { href: '/account/addresses', labelFa: 'آدرس‌ها', exact: true },
   { href: '/account/wishlist', labelFa: 'علاقه‌مندی‌ها', exact: true },
   { href: '/account/reviews', labelFa: 'نظرات من', exact: true },
@@ -40,12 +38,8 @@ export function AccountSidebar() {
           <p className="text-base font-semibold text-ink">
             {MOCK_USER_PROFILE.firstName} {MOCK_USER_PROFILE.lastName}
           </p>
-          <p dir="ltr" className="text-start text-xs text-muted-foreground">
+          <p dir="ltr" className="text-end text-xs text-muted-foreground">
             {MOCK_USER_PROFILE.mobileDisplay}
-          </p>
-          <p className="text-xs font-medium text-gold-text">
-            {MOCK_USER_PROFILE.tierShortFa} ·{' '}
-            {formatNumberFa(MOCK_USER_PROFILE.points)} امتیاز
           </p>
         </div>
 
@@ -85,13 +79,12 @@ export function AccountSidebar() {
       {/* Mobile Compact Header + Horizontal Tab Strip */}
       <div className="space-y-4 border-b border-line pb-4 lg:hidden">
         <div className="flex items-center justify-between gap-3">
-          <div>
+          <div className="space-y-0.5">
             <p className="text-sm font-semibold text-ink">
               {MOCK_USER_PROFILE.firstName} {MOCK_USER_PROFILE.lastName}
             </p>
-            <p className="text-xs text-gold-text">
-              {MOCK_USER_PROFILE.tierShortFa} ·{' '}
-              {formatNumberFa(MOCK_USER_PROFILE.points)} امتیاز
+            <p dir="ltr" className="text-end text-xs text-muted-foreground">
+              {MOCK_USER_PROFILE.mobileDisplay}
             </p>
           </div>
 

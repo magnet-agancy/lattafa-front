@@ -9,29 +9,15 @@ import {
   parseAsStringLiteral,
 } from 'nuqs/server';
 
-export const GENDER_VALUES = ['men', 'women', 'unisex'] as const;
-export const SEASON_VALUES = ['spring', 'summer', 'autumn', 'winter'] as const;
-export const TIME_VALUES = ['day', 'night'] as const;
-export const OCCASION_VALUES = [
-  'daily',
-  'office',
-  'evening',
-  'special',
-] as const;
-export const PRODUCT_TYPE_VALUES = [
-  'edp',
-  'body_spray',
-  'deodorant',
-  'gift_set',
-] as const;
-export const LONGEVITY_VALUES = ['medium', 'long', 'very_long'] as const;
-export const SORT_VALUES = [
-  'best',
-  'newest',
-  'price_asc',
-  'price_desc',
-  'rating',
-] as const;
+import {
+  GENDER_VALUES,
+  LONGEVITY_VALUES,
+  OCCASION_VALUES,
+  PRODUCT_TYPE_VALUES,
+  SEASON_VALUES,
+  SORT_VALUES,
+  TIME_VALUES,
+} from '@/lib/constants';
 
 export const catalogParsers = {
   q: parseAsString.withDefault(''),

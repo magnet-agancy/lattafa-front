@@ -1,115 +1,127 @@
-import { ChevronLeft } from 'lucide-react';
-import Link from 'next/link';
+'use client';
 
-import { OrderStatusPill } from '@/features/account/components/order-status-pill';
-import {
-  MOCK_ACCOUNT_ORDERS,
-  MOCK_USER_PROFILE,
-} from '@/features/account/data/mock-account';
-import { formatNumberFa, toPersianDigits } from '@/lib/format';
+import { useState } from 'react';
+import { toast } from 'sonner';
 
-export default function AccountOverviewPage() {
-  const activeOrdersCount = MOCK_ACCOUNT_ORDERS.filter(
-    (order) => order.status === 'processing' || order.status === 'shipped',
-  ).length;
+import { Input } from '@/components/ui/input';
+import { MOCK_USER_PROFILE } from '@/features/account/data/mock-account';
 
-  const recentOrders = MOCK_ACCOUNT_ORDERS.slice(0, 3);
+export default function AccountProfilePage() {
+  const [firstName, setFirstName] = useState<string>(
+    MOCK_USER_PROFILE.firstName,
+  );
+  const [lastName, setLastName] = useState<string>(MOCK_USER_PROFILE.lastName);
+  const [email, setEmail] = useState<string>(MOCK_USER_PROFILE.email);
+  const [password, setPassword] = useState('');
+
+  function handleSave(event: React.FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    toast('اطلاعات حساب کاربری ذخیره شد');
+  }
 
   return (
-    <div className="space-y-12">
+    <div className="space-y-8">
       <h1 className="text-2xl font-semibold text-ink lg:text-[36px]">
-        سلام {MOCK_USER_PROFILE.firstName}
+        اطلاعات حساب
       </h1>
 
-      {/* 3 KPI Cards */}
-      <div className="grid gap-4 sm:grid-cols-3">
-        <div className="flex flex-col justify-between gap-6 border border-line/60 bg-white p-6">
-          <p className="text-xs text-muted-foreground">سفارش‌های جاری</p>
-          <p
-            dir="ltr"
-            className="text-start font-display text-4xl font-normal text-ink lg:text-5xl"
-          >
-            {activeOrdersCount}
-          </p>
-        </div>
+      <form onSubmit={handleSave} className="max-w-3xl space-y-6">
+        <div className="grid gap-6 sm:grid-cols-2">
+          <div className="space-y-2">
+            <label
+              htmlFor="profile-first-name"
+              className="text-xs font-medium text-ink"
+            >
+              نام
+            </label>
+            <Input
+              id="profile-first-name"
+              value={firstName}
+              onChange={(event) => setFirstName(event.target.value)}
+              className="h-12 bg-white text-sm"
+            />
+          </div>
 
-        <div className="flex flex-col justify-between gap-6 border border-line/60 bg-white p-6">
-          <p className="text-xs text-muted-foreground">امتیاز باشگاه</p>
-          <p
-            dir="ltr"
-            className="text-start font-display text-4xl font-normal text-ink lg:text-5xl"
-          >
-            {MOCK_USER_PROFILE.points.toLocaleString('en-US')}
-          </p>
-        </div>
+          <div className="space-y-2">
+            <label
+              htmlFor="profile-last-name"
+              className="text-xs font-medium text-ink"
+            >
+              نام خانوادگی
+            </label>
+            <Input
+              id="profile-last-name"
+              value={lastName}
+              onChange={(event) => setLastName(event.target.value)}
+              className="h-12 bg-white text-sm"
+            />
+          </div>
 
-        <Link
-          href="/account/loyalty"
-          className="flex flex-col justify-between gap-5 bg-noir p-6 text-noir-text transition-opacity hover:opacity-95"
-        >
-          <p className="text-xs text-gold">کد تخفیف تولد</p>
-          <p
-            dir="ltr"
-            className="text-start font-display text-3xl tracking-wider text-noir-text lg:text-4xl"
-          >
-            {MOCK_USER_PROFILE.birthdayCoupon.code}
-          </p>
-          <p className="text-[11px] text-noir-text/65">
-            {MOCK_USER_PROFILE.birthdayCoupon.subtitleFa}
-          </p>
-        </Link>
-      </div>
-
-      {/* Latest Orders */}
-      <section className="space-y-4">
-        <div className="flex items-baseline justify-between gap-4">
-          <h2 className="text-lg font-semibold text-ink">آخرین سفارش‌ها</h2>
-          <Link
-            href="/account/orders"
-            className="text-xs font-medium text-gold-text underline underline-offset-4 hover:text-ink"
-          >
-            همه سفارش‌ها
-          </Link>
-        </div>
-
-        <ul className="divide-y divide-line border-t border-ink">
-          {recentOrders.map((order) => (
-            <li key={order.id}>
-              <Link
-                href={`/account/orders/${encodeURIComponent(order.id)}`}
-                className="grid grid-cols-[1fr_auto] items-center gap-4 py-4 transition-colors hover:bg-sand/50 sm:grid-cols-[120px_1fr_140px_120px_24px] sm:px-2"
+          {/* Read-only Mobile with Inline Change Trigger */}
+          <div className="space-y-2">
+            <span className="block text-xs font-medium text-ink">موبایل</span>
+            <div className="flex h-12 items-center justify-between border border-line bg-sand px-3.5 text-sm">
+              <span dir="ltr" className="text-ink">
+                {MOCK_USER_PROFILE.mobileDisplay}
+              </span>
+              <button
+                type="button"
+                onClick={() =>
+                  toast(
+                    'برای تغییر شماره موبایل، کد تأیید به شماره جدید ارسال می‌شود',
+                  )
+                }
+                className="cursor-pointer text-xs font-medium text-gold-text hover:text-ink"
               >
-                <span
-                  dir="ltr"
-                  className="text-start text-sm font-semibold text-ink"
-                >
-                  {toPersianDigits(order.id)}
-                </span>
+                تغییر
+              </button>
+            </div>
+          </div>
 
-                <span className="text-xs text-muted-foreground">
-                  {order.dateJalali} · {formatNumberFa(order.itemCount)} کالا
-                </span>
+          <div className="space-y-2">
+            <label
+              htmlFor="profile-email"
+              className="text-xs font-medium text-ink"
+            >
+              ایمیل
+            </label>
+            <Input
+              id="profile-email"
+              type="email"
+              dir="ltr"
+              value={email}
+              onChange={(event) => setEmail(event.target.value)}
+              className="h-12 bg-white text-start text-sm"
+            />
+          </div>
 
-                <div className="sm:justify-self-start">
-                  <OrderStatusPill
-                    status={order.status}
-                    labelFa={order.statusLabelFa}
-                  />
-                </div>
+          <div className="space-y-2">
+            <label
+              htmlFor="profile-password"
+              className="text-xs font-medium text-ink"
+            >
+              رمز عبور (اختیاری)
+            </label>
+            <Input
+              id="profile-password"
+              type="password"
+              value={password}
+              onChange={(event) => setPassword(event.target.value)}
+              placeholder="تعیین رمز عبور"
+              className="h-12 bg-white text-sm"
+            />
+          </div>
+        </div>
 
-                <span className="text-end text-sm font-semibold text-ink">
-                  {formatNumberFa(order.totalToman)}
-                </span>
-
-                <ChevronLeft
-                  aria-hidden={true}
-                  className="hidden size-4 text-muted-foreground sm:block"
-                />
-              </Link>
-            </li>
-          ))}
-        </ul>
-      </section>
+        <div className="pt-2">
+          <button
+            type="submit"
+            className="h-12 cursor-pointer bg-ink px-8 text-sm font-medium text-cream transition-colors hover:bg-ink-2"
+          >
+            ذخیرهٔ تغییرات
+          </button>
+        </div>
+      </form>
     </div>
   );
 }

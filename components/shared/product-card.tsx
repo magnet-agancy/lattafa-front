@@ -4,21 +4,10 @@ import Link from 'next/link';
 import { AtelierImage } from '@/components/shared/atelier-image';
 import { QuickAddButton } from '@/components/shared/quick-add-button';
 import { WishlistToggleButton } from '@/components/shared/wishlist-toggle-button';
+import { GENDER_LABELS, SEASON_LABELS } from '@/lib/constants';
 import { formatToman, toPersianDigits } from '@/lib/format';
-import type { Gender, PerfumeProduct, Season } from '@/types/domain';
-
-const GENDER_LABELS: Record<Gender, string> = {
-  men: 'مردانه',
-  women: 'زنانه',
-  unisex: 'یونیسکس',
-};
-
-const SEASON_LABELS: Record<Season, string> = {
-  spring: 'بهار',
-  summer: 'تابستان',
-  autumn: 'پاییز',
-  winter: 'زمستان',
-};
+import { cn } from '@/lib/utils';
+import type { PerfumeProduct } from '@/types/domain';
 
 interface ProductCardProps {
   product: PerfumeProduct;
@@ -45,12 +34,21 @@ export function ProductCard({ product, eager = false }: ProductCardProps) {
             placeholderLabel={`bottle · ${product.nameEn}`}
             sizes="(max-width: 640px) 50vw, (max-width: 1024px) 33vw, 25vw"
             priority={eager}
-            className="transition-transform duration-[600ms] ease-[var(--ease-atelier)] group-hover:scale-[1.04]"
+            className={cn(
+              'transition-transform duration-[600ms] ease-[var(--ease-atelier)] group-hover:scale-[1.04]',
+              !product.inStock ? 'opacity-60 grayscale-[35%]' : '',
+            )}
           />
         </Link>
 
-        {/* Badges (top-right in RTL) */}
-        {product.badges.length > 0 ? (
+        {/* Top-start badge: Out-of-stock takes priority on all viewports */}
+        {!product.inStock ? (
+          <div className="pointer-events-none absolute start-3 top-3">
+            <span className="border border-line bg-cream/95 px-2.5 py-1 text-[11px] font-medium text-ink-2">
+              ناموجود
+            </span>
+          </div>
+        ) : product.badges.length > 0 ? (
           <div className="pointer-events-none absolute start-3 top-3 flex flex-wrap gap-1.5">
             {product.badges.slice(0, 1).map((badge) => {
               const isSale = badge.includes('تخفیف');
@@ -71,17 +69,19 @@ export function ProductCard({ product, eager = false }: ProductCardProps) {
           </div>
         ) : null}
 
-        {/* Global Wishlist Heart Toggle (top-left in RTL) */}
+        {/* Global Wishlist Heart Toggle */}
         <WishlistToggleButton
           slug={product.slug}
           nameFa={product.nameFa}
           className="absolute end-2 top-2"
         />
 
-        {/* Mobile Square "+" Quick-Add Button (bottom-left in RTL) */}
-        <div className="absolute end-3 bottom-3 lg:hidden">
-          <QuickAddButton product={product} variant="icon" />
-        </div>
+        {/* Mobile Square "+" Quick-Add Button */}
+        {product.inStock ? (
+          <div className="absolute end-3 bottom-3 lg:hidden">
+            <QuickAddButton product={product} variant="icon" />
+          </div>
+        ) : null}
 
         {/* Desktop Quick Add Bar */}
         <div className="absolute inset-x-3 bottom-3 hidden opacity-0 transition-opacity duration-200 group-focus-within:opacity-100 group-hover:opacity-100 lg:block">
@@ -95,7 +95,10 @@ export function ProductCard({ product, eager = false }: ProductCardProps) {
           <div className="flex items-baseline justify-between gap-2">
             <Link
               href={`/perfumes/${product.slug}`}
-              className="font-display text-lg leading-tight font-medium text-ink transition-colors hover:text-gold-text"
+              className={cn(
+                'font-display text-lg leading-tight font-medium transition-colors hover:text-gold-text',
+                product.inStock ? 'text-ink' : 'text-muted-foreground',
+              )}
               dir="ltr"
             >
               {product.nameEn}
@@ -115,16 +118,29 @@ export function ProductCard({ product, eager = false }: ProductCardProps) {
           </p>
         </div>
 
+        {/* Price or Out-of-Stock Row */}
         <div className="flex items-baseline gap-2 pt-1">
-          <span className="text-sm font-semibold text-ink">
-            {formatToman(product.priceToman)}
-          </span>
+          {product.inStock ? (
+            <>
+              <span className="text-sm font-semibold text-ink">
+                {formatToman(product.priceToman)}
+              </span>
 
-          {product.compareAtPriceToman ? (
-            <span className="text-xs text-muted-foreground line-through">
-              {formatToman(product.compareAtPriceToman)}
+              {product.compareAtPriceToman ? (
+                <span className="text-xs text-muted-foreground line-through">
+                  {formatToman(product.compareAtPriceToman)}
+                </span>
+              ) : null}
+            </>
+          ) : (
+            <span className="inline-flex items-center gap-1.5 text-xs font-medium text-muted-foreground">
+              <span
+                aria-hidden={true}
+                className="size-1.5 rounded-full bg-muted-foreground/60"
+              />
+              <span>ناموجود</span>
             </span>
-          ) : null}
+          )}
         </div>
       </div>
     </article>

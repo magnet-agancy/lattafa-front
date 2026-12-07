@@ -21,6 +21,7 @@ import {
   catalogSearchParamsCache,
   getCatalogSeoPolicy,
 } from '@/features/catalog/search-params';
+import { SITE_URL } from '@/lib/constants';
 
 interface ShopPageProps {
   searchParams: Promise<SearchParams>;
@@ -59,13 +60,13 @@ export default async function ShopPage({ searchParams }: ShopPageProps) {
         '@type': 'ListItem',
         position: 1,
         name: 'خانه',
-        item: `${process.env.NEXT_PUBLIC_SITE_URL ?? 'https://lattafa.ir'}/`,
+        item: `${SITE_URL}/`,
       },
       {
         '@type': 'ListItem',
         position: 2,
         name: 'فروشگاه',
-        item: `${process.env.NEXT_PUBLIC_SITE_URL ?? 'https://lattafa.ir'}/shop`,
+        item: `${SITE_URL}/shop`,
       },
     ],
   };

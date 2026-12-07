@@ -20,53 +20,23 @@ import {
   catalogParsers,
   countActiveFilters,
   EMPTY_CATALOG_FILTERS,
-  GENDER_VALUES,
-  LONGEVITY_VALUES,
-  OCCASION_VALUES,
-  PRODUCT_TYPE_VALUES,
-  SEASON_VALUES,
-  TIME_VALUES,
 } from '@/features/catalog/search-params';
+import {
+  GENDER_LABELS,
+  GENDER_VALUES,
+  LONGEVITY_LABELS,
+  LONGEVITY_VALUES,
+  OCCASION_LABELS,
+  OCCASION_VALUES,
+  PRODUCT_TYPE_LABELS,
+  PRODUCT_TYPE_VALUES,
+  SEASON_LABELS,
+  SEASON_VALUES,
+  TIME_LABELS,
+  TIME_VALUES,
+} from '@/lib/constants';
 import { formatNumberFa, formatToman } from '@/lib/format';
 import { cn } from '@/lib/utils';
-
-const GENDER_LABELS: Record<(typeof GENDER_VALUES)[number], string> = {
-  men: 'مردانه',
-  women: 'زنانه',
-  unisex: 'یونیسکس',
-};
-
-const SEASON_LABELS: Record<(typeof SEASON_VALUES)[number], string> = {
-  spring: 'بهار',
-  summer: 'تابستان',
-  autumn: 'پاییز',
-  winter: 'زمستان',
-};
-
-const TIME_LABELS: Record<(typeof TIME_VALUES)[number], string> = {
-  day: 'روز',
-  night: 'شب',
-};
-
-const OCCASION_LABELS: Record<(typeof OCCASION_VALUES)[number], string> = {
-  daily: 'روزمره',
-  office: 'اداری',
-  evening: 'مهمانی شب',
-  special: 'مناسبت خاص',
-};
-
-const TYPE_LABELS: Record<(typeof PRODUCT_TYPE_VALUES)[number], string> = {
-  edp: 'ادو پرفیوم',
-  body_spray: 'اسپری بدن',
-  deodorant: 'دئودورانت',
-  gift_set: 'ست هدیه',
-};
-
-const LONGEVITY_LABELS: Record<(typeof LONGEVITY_VALUES)[number], string> = {
-  medium: 'متوسط',
-  long: 'طولانی',
-  very_long: 'بسیار طولانی',
-};
 
 interface FilterFieldsProps {
   facets: CatalogFacets;
@@ -367,7 +337,7 @@ function FilterFields({ facets }: FilterFieldsProps) {
                     : 'border-line bg-cream text-ink-2 hover:border-ink',
                 )}
               >
-                {TYPE_LABELS[type]}
+                {PRODUCT_TYPE_LABELS[type]}
               </button>
             );
           })}

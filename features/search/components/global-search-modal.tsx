@@ -13,16 +13,11 @@ import {
   DialogHeader,
   DialogTitle,
 } from '@/components/ui/dialog';
+import { GENDER_LABELS } from '@/lib/constants';
 import { formatNumberFa, formatToman, toPersianDigits } from '@/lib/format';
 import { cn } from '@/lib/utils';
 import { useUiStore } from '@/stores/ui-store';
-import type { Gender, SearchResponsePayload } from '@/types/domain';
-
-const GENDER_LABELS: Record<Gender, string> = {
-  men: 'مردانه',
-  women: 'زنانه',
-  unisex: 'یونیسکس',
-};
+import type { SearchResponsePayload } from '@/types/domain';
 
 interface GlobalSearchModalProps {
   trendingQueries: string[];
