@@ -1,7 +1,7 @@
 import Link from 'next/link';
 
 import { ProductCard } from '@/components/shared/product-card';
-import { formatNumberFa, toPersianDigits } from '@/lib/format';
+import { formatNumberFa } from '@/lib/format';
 import type { PerfumeProduct } from '@/types/domain';
 
 interface SimilarPerfumesProps {

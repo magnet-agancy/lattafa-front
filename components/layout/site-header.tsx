@@ -1,4 +1,4 @@
-import { Heart, User } from 'lucide-react';
+import { User } from 'lucide-react';
 import Link from 'next/link';
 
 import { FragranceFamilyMenu } from '@/components/layout/fragrance-family-menu';

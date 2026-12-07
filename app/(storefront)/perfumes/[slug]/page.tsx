@@ -21,23 +21,17 @@ import { ProductDetailsAccordion } from '@/features/product/components/product-d
 import { ProductGallery } from '@/features/product/components/product-gallery';
 import { ReviewsSection } from '@/features/product/components/reviews-section';
 import { SimilarPerfumes } from '@/features/product/components/similar-perfumes';
+import { GENDER_LABELS, SITE_URL } from '@/lib/constants';
 import { formatNumberFa, toPersianDigits } from '@/lib/format';
 import {
   getAllProductSlugs,
   getCollectionSiblings,
   getProductBySlug,
 } from '@/lib/mock-api';
-import type { Gender } from '@/types/domain';
 
 interface PerfumeDetailPageProps {
   params: Promise<{ slug: string }>;
 }
-
-const GENDER_LABELS: Record<Gender, string> = {
-  men: 'مردانه',
-  women: 'زنانه',
-  unisex: 'یونیسکس',
-};
 
 export async function generateStaticParams(): Promise<Array<{ slug: string }>> {
   const slugs = await getAllProductSlugs();
@@ -68,9 +62,7 @@ export async function generateMetadata({
   };
 }
 
-export default async function PerfumeDetailPage({
-  params,
-}: PerfumeDetailPageProps) {
+async function PerfumeDetailContent({ params }: PerfumeDetailPageProps) {
   const { slug } = await params;
   const product = await getProductBySlug(slug);
 
@@ -83,13 +75,11 @@ export default async function PerfumeDetailPage({
     product.slug,
   );
 
-  const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? 'https://lattafa.ir';
-
   const productJsonLd = {
     '@context': 'https://schema.org',
     '@type': 'Product',
     name: `Lattafa ${product.nameEn} — ${product.nameFa}`,
-    image: product.images.gallery.map((img) => `${siteUrl}${img}`),
+    image: product.images.gallery.map((img) => `${SITE_URL}${img}`),
     description: product.subtitleFa,
     brand: {
       '@type': 'Brand',
@@ -102,7 +92,7 @@ export default async function PerfumeDetailPage({
     },
     offers: {
       '@type': 'Offer',
-      url: `${siteUrl}/perfumes/${product.slug}`,
+      url: `${SITE_URL}/perfumes/${product.slug}`,
       priceCurrency: 'IRR',
       price: product.priceToman * 10,
       availability: product.inStock
@@ -115,24 +105,24 @@ export default async function PerfumeDetailPage({
     '@context': 'https://schema.org',
     '@type': 'BreadcrumbList',
     itemListElement: [
-      { '@type': 'ListItem', position: 1, name: 'خانه', item: `${siteUrl}/` },
+      { '@type': 'ListItem', position: 1, name: 'خانه', item: `${SITE_URL}/` },
       {
         '@type': 'ListItem',
         position: 2,
         name: GENDER_LABELS[product.gender],
-        item: `${siteUrl}/shop?gender=${product.gender}`,
+        item: `${SITE_URL}/shop?gender=${product.gender}`,
       },
       {
         '@type': 'ListItem',
         position: 3,
         name: product.collectionNameFa,
-        item: `${siteUrl}/shop?collection=${product.collectionSlug}`,
+        item: `${SITE_URL}/shop?collection=${product.collectionSlug}`,
       },
       {
         '@type': 'ListItem',
         position: 4,
         name: product.nameFa,
-        item: `${siteUrl}/perfumes/${product.slug}`,
+        item: `${SITE_URL}/perfumes/${product.slug}`,
       },
     ],
   };
@@ -187,7 +177,6 @@ export default async function PerfumeDetailPage({
         </Breadcrumb>
 
         <div className="grid gap-10 lg:grid-cols-12 lg:gap-14">
-          {/* Gallery */}
           <div className="lg:col-span-6">
             <ProductGallery
               nameEn={product.nameEn}
@@ -197,7 +186,6 @@ export default async function PerfumeDetailPage({
             />
           </div>
 
-          {/* Static Title Header + Dynamically Streamed Live Buy Box */}
           <div className="space-y-6 lg:col-span-6">
             <header className="space-y-2.5">
               <p className="text-xs font-medium tracking-[0.08em] text-gold-text">
@@ -206,12 +194,14 @@ export default async function PerfumeDetailPage({
 
               <h1
                 dir="ltr"
-                className="text-start font-display text-5xl leading-[1.05] font-normal text-ink sm:text-6xl"
+                className="font-display text-start text-5xl leading-[1.05] font-normal text-ink sm:text-6xl"
               >
                 {product.nameEn}
               </h1>
 
-              <p className="text-base font-medium text-ink">{product.nameFa}</p>
+              <p className="text-base font-medium text-ink">
+                {product.nameFa}
+              </p>
 
               <p className="text-sm leading-7 text-ink-2">
                 {product.subtitleFa}
@@ -246,19 +236,12 @@ export default async function PerfumeDetailPage({
         </div>
       </section>
 
-      {/* Hybrid Timed Note Pyramid, Accords, Performance & 3 Gender Badges */}
       <OlfactoryProfile product={product} />
-
-      {/* Fragrance Story + Admin-Modular Accordion */}
       <ProductDetailsAccordion product={product} />
-
-      {/* Top 3 Ranked Similar Famous Perfumes + Same-Collection Siblings */}
       <SimilarPerfumes
         product={product}
         collectionSiblings={collectionSiblings}
       />
-
-      {/* Verified Buyer Reviews */}
       <ReviewsSection
         productNameFa={product.nameFa}
         averageRating={product.rating.average}
@@ -266,5 +249,44 @@ export default async function PerfumeDetailPage({
         initialReviews={product.reviews}
       />
     </article>
+  );
+}
+
+function PerfumeDetailSkeleton() {
+  return (
+    <section className="mx-auto max-w-[1440px] px-4 pt-6 pb-14 sm:px-6 lg:px-16 lg:pt-8 lg:pb-20">
+      <div className="mb-6 h-4 w-56 animate-pulse bg-sand" />
+      <div className="grid gap-10 lg:grid-cols-12 lg:gap-14">
+        <div className="space-y-4 lg:col-span-6">
+          <div className="aspect-[4/5] w-full animate-pulse bg-sand" />
+          <div className="grid grid-cols-5 gap-2.5">
+            {Array.from({ length: 5 }).map((_, index) => (
+              <div
+                key={index}
+                className="aspect-square animate-pulse bg-sand"
+              />
+            ))}
+          </div>
+        </div>
+
+        <div className="space-y-6 lg:col-span-6">
+          <div className="space-y-3">
+            <div className="h-3.5 w-32 animate-pulse bg-sand" />
+            <div className="h-12 w-64 animate-pulse bg-sand" />
+            <div className="h-5 w-40 animate-pulse bg-sand" />
+            <div className="h-4 w-3/4 animate-pulse bg-sand" />
+          </div>
+          <LiveBuyBoxSkeleton />
+        </div>
+      </div>
+    </section>
+  );
+}
+
+export default function PerfumeDetailPage({ params }: PerfumeDetailPageProps) {
+  return (
+    <Suspense fallback={<PerfumeDetailSkeleton />}>
+      <PerfumeDetailContent params={params} />
+    </Suspense>
   );
 }

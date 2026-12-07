@@ -2,17 +2,14 @@
 import './globals.css';
 
 import type { Metadata, Viewport } from 'next';
-import { Cormorant, Vazirmatn } from 'next/font/google';
+import { Cormorant } from 'next/font/google';
 import type { ReactNode } from 'react';
 
 import { AppProviders } from '@/components/providers/app-providers';
+import { Toaster } from '@/components/ui/sonner';
+import { SITE_URL } from '@/lib/constants';
 
-const vazirmatn = Vazirmatn({
-  subsets: ['arabic', 'latin'],
-  weight: ['400', '500', '600', '700'],
-  variable: '--font-vazirmatn',
-  display: 'swap',
-});
+import { vazirmatn } from './fonts/fonts';
 
 const cormorant = Cormorant({
   subsets: ['latin'],
@@ -23,9 +20,7 @@ const cormorant = Cormorant({
 });
 
 export const metadata: Metadata = {
-  metadataBase: new URL(
-    process.env.NEXT_PUBLIC_SITE_URL ?? 'https://lattafa.ir',
-  ),
+  metadataBase: new URL(SITE_URL),
   title: {
     default: 'لطافه ایران | نمایندگی رسمی عطرهای لطافه در ایران',
     template: '%s | لطافه ایران',
@@ -56,6 +51,7 @@ export default function RootLayout({ children }: RootLayoutProps) {
     >
       <body className="min-h-dvh bg-cream text-ink">
         <AppProviders>{children}</AppProviders>
+        <Toaster />
       </body>
     </html>
   );

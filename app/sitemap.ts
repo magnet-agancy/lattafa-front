@@ -1,9 +1,10 @@
 import type { MetadataRoute } from 'next';
 
+import { SITE_URL } from '@/lib/constants';
 import { getAllPolicySlugs, getAllProductSlugs } from '@/lib/mock-api';
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-  const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? 'https://lattafa.ir';
+  const siteUrl = SITE_URL;
 
   const [productSlugs, policySlugs] = await Promise.all([
     getAllProductSlugs(),

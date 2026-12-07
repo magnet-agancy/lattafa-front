@@ -98,7 +98,7 @@ export function SiteFooter() {
         <div className="grid gap-12 lg:grid-cols-12">
           {/* Brand + Newsletter */}
           <div className="space-y-5 lg:col-span-5">
-            <LattafaLogo tone="dark" className="items-start text-start" />
+            <LattafaLogo className="items-start text-start" />
 
             <p className="max-w-sm text-sm leading-7 text-noir-text/75">
               عضو خبرنامه شوید و از عطرهای تازه، شارژ مجدد کالکشن‌ها و تخفیف‌های

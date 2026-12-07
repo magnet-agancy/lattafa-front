@@ -6,7 +6,6 @@ import type { ReactNode } from 'react';
 import { useState } from 'react';
 
 import { DirectionProvider } from '@/components/ui/direction';
-import { Toaster } from '@/components/ui/sonner';
 
 interface AppProvidersProps {
   children: ReactNode;
@@ -30,7 +29,7 @@ export function AppProviders({ children }: AppProvidersProps) {
       <NuqsAdapter>
         <QueryClientProvider client={queryClient}>
           {children}
-          <Toaster
+          {/* <Toaster
             dir="rtl"
             position="bottom-center"
             duration={4000}
@@ -41,7 +40,7 @@ export function AppProviders({ children }: AppProvidersProps) {
                 actionButton: 'rounded-none bg-transparent text-gold',
               },
             }}
-          />
+          /> */}
         </QueryClientProvider>
       </NuqsAdapter>
     </DirectionProvider>

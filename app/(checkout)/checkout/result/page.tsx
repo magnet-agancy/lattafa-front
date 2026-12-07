@@ -55,12 +55,12 @@ async function PaymentResultContent({ searchParams }: ResultPageProps) {
             >
               پیگیری سفارش
             </Link>
-            <Link
+            {/* <Link
               href="/shop"
               className="w-full border border-ink py-3 text-sm font-medium text-ink hover:bg-sand"
             >
               ادامه خرید
-            </Link>
+            </Link> */}
           </div>
         </div>
       </div>

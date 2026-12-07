@@ -13,6 +13,7 @@ import { SeasonGrid } from '@/features/home/components/season-grid';
 import { TestimonialsSection } from '@/features/home/components/testimonials-section';
 import { TrustBadgesStrip } from '@/features/home/components/trust-badges-strip';
 import { CACHE_PROFILES, CACHE_TAGS } from '@/lib/cache';
+import { SITE_URL } from '@/lib/constants';
 import {
   getAllProducts,
   getCollections,
@@ -97,7 +98,7 @@ export default async function HomePage() {
     '@context': 'https://schema.org',
     '@type': 'Organization',
     name: 'لطافه ایران',
-    url: process.env.NEXT_PUBLIC_SITE_URL ?? 'https://lattafa.ir',
+    url: SITE_URL,
     description: 'نمایندگی رسمی فروش آنلاین عطرهای لطافه امارات در ایران',
   };
 

@@ -16,40 +16,9 @@ import type { CatalogFacets } from '@/features/catalog/data/queries';
 import {
   catalogParsers,
   EMPTY_CATALOG_FILTERS,
-  SORT_VALUES,
 } from '@/features/catalog/search-params';
+import { CATALOG_CHIP_LABELS, SORT_LABELS, SORT_VALUES } from '@/lib/constants';
 import { formatNumberFa } from '@/lib/format';
-
-const SORT_LABELS: Record<(typeof SORT_VALUES)[number], string> = {
-  best: 'پرفروش‌ترین',
-  newest: 'جدیدترین',
-  price_asc: 'ارزان‌ترین',
-  price_desc: 'گران‌ترین',
-  rating: 'بیشترین امتیاز',
-};
-
-const QUICK_LABELS: Record<string, string> = {
-  men: 'مردانه',
-  women: 'زنانه',
-  unisex: 'یونیسکس',
-  spring: 'بهار',
-  summer: 'تابستان',
-  autumn: 'پاییز',
-  winter: 'زمستان',
-  day: 'روز',
-  night: 'شب',
-  daily: 'روزمره',
-  office: 'اداری',
-  evening: 'مهمانی شب',
-  special: 'مناسبت خاص',
-  edp: 'ادو پرفیوم',
-  body_spray: 'اسپری بدن',
-  deodorant: 'دئودورانت',
-  gift_set: 'ست هدیه',
-  medium: 'ماندگاری متوسط',
-  long: 'ماندگاری طولانی',
-  very_long: 'ماندگاری بسیار طولانی',
-};
 
 interface CatalogToolbarProps {
   facets: CatalogFacets;
@@ -94,7 +63,7 @@ export function CatalogToolbar({ facets, totalCount }: CatalogToolbarProps) {
   for (const g of filters.gender) {
     chips.push({
       id: `gender-${g}`,
-      label: QUICK_LABELS[g] ?? g,
+      label: CATALOG_CHIP_LABELS[g] ?? g,
       onRemove: () =>
         void setFilters({
           gender: filters.gender.filter((item) => item !== g),
@@ -106,7 +75,7 @@ export function CatalogToolbar({ facets, totalCount }: CatalogToolbarProps) {
   for (const s of filters.season) {
     chips.push({
       id: `season-${s}`,
-      label: QUICK_LABELS[s] ?? s,
+      label: CATALOG_CHIP_LABELS[s] ?? s,
       onRemove: () =>
         void setFilters({
           season: filters.season.filter((item) => item !== s),
@@ -118,7 +87,7 @@ export function CatalogToolbar({ facets, totalCount }: CatalogToolbarProps) {
   if (filters.time) {
     chips.push({
       id: `time-${filters.time}`,
-      label: QUICK_LABELS[filters.time] ?? filters.time,
+      label: CATALOG_CHIP_LABELS[filters.time] ?? filters.time,
       onRemove: () => void setFilters({ time: null, page: 1 }),
     });
   }
@@ -200,7 +169,7 @@ export function CatalogToolbar({ facets, totalCount }: CatalogToolbarProps) {
                 }
               }}
             >
-              <SelectTrigger className="h-10 w-full min-w-[160px] border-line bg-cream text-xs lg:w-[180px] ps-2">
+              <SelectTrigger className="h-10 w-full min-w-[160px] border-line bg-cream ps-2 text-xs lg:w-[180px]">
                 <SelectValue>{SORT_LABELS[filters.sort]}</SelectValue>
               </SelectTrigger>
               <SelectContent>

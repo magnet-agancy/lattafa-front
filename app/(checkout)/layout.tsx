@@ -1,14 +1,22 @@
 import { ArrowRight, ShieldCheck } from 'lucide-react';
 import Link from 'next/link';
 import type { ReactNode } from 'react';
+import { Suspense } from 'react';
 
 import { LattafaLogo } from '@/components/layout/lattafa-logo';
+import { MobileBottomNav } from '@/components/layout/mobile-bottom-nav';
+import { GlobalSearchModal } from '@/features/search/components/global-search-modal';
+import { getTrendingSearchQueries } from '@/lib/mock-api';
 
 interface CheckoutLayoutProps {
   children: ReactNode;
 }
 
-export default function CheckoutLayout({ children }: CheckoutLayoutProps) {
+export default async function CheckoutLayout({
+  children,
+}: CheckoutLayoutProps) {
+  const trendingQueries = await getTrendingSearchQueries();
+
   return (
     <div className="flex min-h-dvh flex-col bg-cream">
       <header className="sticky top-0 z-30 border-b border-line bg-cream/95 backdrop-blur-xs">
@@ -34,9 +42,15 @@ export default function CheckoutLayout({ children }: CheckoutLayoutProps) {
 
       <main className="flex-1">{children}</main>
 
-      <footer className="border-t border-line bg-sand/40 py-5 text-center text-xs text-muted-foreground">
+      <footer className="border-t border-line bg-sand/40 pt-5 pb-20 text-center text-xs text-muted-foreground lg:pb-5">
         نمایندگی رسمی لطافه در ایران · پرداخت امن زرین‌پال · ضمانت اصالت کالا
       </footer>
+
+      <GlobalSearchModal trendingQueries={trendingQueries} />
+
+      <Suspense fallback={null}>
+        <MobileBottomNav />
+      </Suspense>
     </div>
   );
 }

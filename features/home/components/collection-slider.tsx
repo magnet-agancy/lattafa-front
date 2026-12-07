@@ -42,7 +42,7 @@ export function CollectionSlider({ collections }: CollectionSliderProps) {
               id="collections-heading"
               className="text-2xl font-semibold text-ink lg:text-[32px]"
             >
-              کشف مجموعه‌های شاخص
+              مجموعه‌های منتخب لطافه
             </h2>
           </div>
 
